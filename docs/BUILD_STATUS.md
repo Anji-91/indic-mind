@@ -19,9 +19,10 @@
 - [x] Add explicit abstention for questions outside the starter pack.
 - [x] Add Philosophical Arena comparisons with assumptions and open questions.
 - [x] Add Life Explorer organized around human concerns.
+- [x] Add full private reflection workspace with local list, export and deletion.
 - [ ] Verify each source edition and quotation.
 - [ ] Promote reviewed content into a production pack.
-- [ ] Add browser IndexedDB reflection storage.
+- [x] Add browser IndexedDB reflection storage.
 - [ ] Add graph, accessibility automation, performance budgets and CI.
 
 Current limitation: the UI is a working product shell and evidence-comparison slice, not a claim that the starter content has completed editorial review.
