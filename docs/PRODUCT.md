@@ -29,3 +29,15 @@ These are proposed decision thresholds for a small experiment. Use the results t
 | Will anyone pay? | Offer the same cohort a deliverable, editor-reviewed seven-day guide on work, ambition, and difficult conversations for a one-time ₹299. Show a sample day and offer the purchase only when the guide is ready to deliver. | Three actual purchases would justify a second price and audience test. Count purchases separately from compliments, survey answers, and free sign-ups. |
 
 A native app becomes worth considering when returning readers repeatedly identify a phone-specific obstacle, such as wanting offline access during a commute or a reminder they choose themselves. Subscription pricing becomes interesting when people finish one paid guide and buy another. Until then I would keep the Council free and spend the next editorial effort on the real questions where the pilot breaks down.
+
+## Reaching people through a decision they already face
+
+Start with student teams approaching a hackathon deadline. “Which feature can we cut by Sunday?” is a reason to open a link together. Steve Jobs gives the team a recognizable example to discuss. Margaret Hamilton gives them another question to ask before launch. Each public case has its own stable address, source links and a way to take a private next step.
+
+| Channel | First experiment | Evidence to look for |
+| --- | --- | --- |
+| Hackathon mentors | Offer three mentors the feature and reliability cases for their next team review. Ask each team which feature they dropped or which failure they tested. | A mentor uses a case at a second review without a reminder. |
+| Builder newsletters | Offer one editor a short worked decision from a consenting team, including what changed after testing. Link directly to that case. | Readers send a different dilemma of their own, or another editor requests a case. |
+| Search and peer sharing | Publish the question in the page title. Let readers copy its public example link while their question and notebook stay on their device. After public deployment, compare search queries and clicks by case in Search Console. | People arrive through a specific dilemma and a second group independently uses the same page. |
+
+Run the first test across three groups for two weeks. Ask organizers to report only attendance, use of a case, and whether they used it again. My threshold for commissioning another set of practitioner readings is two independent groups using a case twice and five new questions volunteered by readers. If people recognize the name but cannot recall a decision it helped them make, improve that case before adding people. Search visibility and repeat use are separate measures. [Google Search Central on useful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)

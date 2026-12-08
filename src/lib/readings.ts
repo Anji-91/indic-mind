@@ -1,4 +1,5 @@
 import editions from "../data/passages.json" with { type: "json" };
+import decisions from "../data/technology-decisions.json" with { type: "json" };
 
 import pack from "../../public/knowledge/indic-mind-starter.json" with { type: "json" };
 
@@ -42,7 +43,10 @@ const readings: Reading[] = [...passages, {
   credit: "Indic Mind · reading of To Prince Abhaya",
   url: "https://www.dhammatalks.org/suttas/MN/MN58.html",
   kind: "Editorial reading",
-}];
+}, ...decisions.map((item): Reading => ({
+  citation: item.citation, text: claimText(item.claimId), credit: item.credit,
+  url: item.url, kind: "Editorial reading",
+}))];
 
 export const passageCount = passages.length;
 
@@ -77,6 +81,10 @@ export const angles = [
     references: ["Yoga Sūtras 1.14", "Dhammapada 282"],
     guide: "Johnston’s translation stresses how long a practice takes to settle. Müller’s verse asks which habits help knowledge grow.",
     prompt: "When does your attention usually slip? What small change could you test at that moment?" },
+  ...decisions.map(item => ({
+    label: item.label, cues: item.cues, references: [item.citation, item.companion],
+    guide: item.guide, prompt: item.prompt,
+  })),
 ];
 
 function normalize(text: string) {
@@ -99,10 +107,16 @@ export function searchReadings(input: string, chosenLabel?: string) {
   const query = normalize(input);
   const words = terms(input);
   const bounded = " " + query + " ";
-  const matchedAngles = angles.map(angle => ({
-    angle,
-    weight: angle.cues.reduce((sum, cue) => sum + (bounded.includes(" " + cue + " ") ? cue.split(" ").length : 0), 0),
-  })).filter(item => item.weight > 0).sort((a, b) => b.weight - a.weight);
+  const matchedAngles = angles.map(angle => {
+    const decision = decisions.find(item => item.label === angle.label);
+    const topic = angle.cues.filter(cue => bounded.includes(" " + cue + " "))
+      .reduce((total, cue) => total + cue.split(" ").length, 0);
+    const named = decision && bounded.includes(" " + normalize(decision.person) + " ");
+    // A name alone opens the person's introductory reading. A specific topic takes precedence.
+    const intro = decision && decision === decisions.find(item => item.person === decision.person);
+    const weight = topic + (named && (topic || intro) ? 1 : 0);
+    return { angle, weight };
+  }).filter(item => item.weight > 0).sort((a, b) => b.weight - a.weight);
   const chosen = angles.find(angle => angle.label === chosenLabel);
   const active = chosen ? [chosen] : matchedAngles.slice(0, 2).map(item => item.angle);
   const preferred = new Set(active.flatMap(angle => angle.references));

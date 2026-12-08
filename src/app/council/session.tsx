@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { questions } from "@/data/indic-mind-starter";
 import { angles, searchReadings, type Reading } from "@/lib/readings";
 import { saveReflection } from "@/lib/reflection";
+import decisions from "@/data/technology-decisions.json";
 
 function Passage({ reading, picked, onPick }: { reading: Reading; picked: boolean; onPick: () => void }) {
   return <article className="reading-card">
@@ -17,14 +18,17 @@ function Passage({ reading, picked, onPick }: { reading: Reading; picked: boolea
   </article>;
 }
 
-export default function CouncilSession({ question }: { question: string }) {
-  const [angle, setAngle] = useState("");
+export default function CouncilSession({ question, publishedAngle }: { question: string; publishedAngle?: string }) {
+  const [angle, setAngle] = useState(publishedAngle ?? "");
   const [visible, setVisible] = useState(2);
   const [picked, setPicked] = useState<string[]>([]);
   const [step, setStep] = useState("");
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const answer = useMemo(() => searchReadings(question, angle), [question, angle]);
   const starter = questions.find(item => item.question.toLowerCase() === question.toLowerCase());
+  const relatedCases = answer.angles.flatMap(angle => decisions.filter(item => item.label === angle.label));
+
+  const otherAngles = answer.angles.filter(angle => !relatedCases.some(item => item.label === angle.label));
 
   async function save() {
     if (!step.trim() || status === "saving" || status === "saved") return;
@@ -39,8 +43,7 @@ export default function CouncilSession({ question }: { question: string }) {
     setStatus("idle");
   }
   return <section className="case-results" aria-label="Your council">
-    <p className="eyebrow">Your question</p>
-    <h2>{question}</h2>
+    {!publishedAngle && <><p className="eyebrow">Your question</p><h2>{question}</h2></>}
     {starter && <details className="starter-frames" open><summary>Three perspectives from the question ledger</summary>
       <div className="council-grid">{starter.perspectives.map(p => <article className="council-perspective" key={p.tradition}>
         <p className="eyebrow">{p.tradition}</p><h3>{p.position}</h3><p>{p.evidence}</p><p>{p.source}</p><small>{p.limitation}</small>
@@ -51,13 +54,18 @@ export default function CouncilSession({ question }: { question: string }) {
         {angles.map(item => <option key={item.label}>{item.label}</option>)}
       </select>
     </label>
+    {relatedCases.map(item => <aside className="case-application" key={item.slug}>
+      <p className="eyebrow">Applying {item.person}’s example</p>
+      <p>{item.guide}</p>
+      {item.label !== publishedAngle && <a className="text-link" href={"/decisions/" + item.slug + "/"}>View the public example ↗</a>}
+    </aside>)}
     {answer.results.length ? <>
       <p className="case-caption">{answer.angles.length ? "Suggested angles · " + answer.angles.map(item => item.label).join(" / ") : "Passages matching your words or source address"}</p>
       <div className="reading-grid">{answer.results.slice(0, visible).map(reading =>
         <Passage key={reading.citation} reading={reading} picked={picked.includes(reading.citation)} onPick={() => toggle(reading.citation)} />
       )}</div>
-      {answer.angles.length > 0 && <details className="starter-frames"><summary>Why these readings?</summary>
-        {answer.angles.map(item => <p key={item.label}><strong>{item.label}.</strong> {item.guide}</p>)}
+      {otherAngles.length > 0 && <details className="starter-frames"><summary>Why these readings?</summary>
+        {otherAngles.map(item => <p key={item.label}><strong>{item.label}.</strong> {item.guide}</p>)}
       </details>}
       {visible < answer.results.length && <button className="secondary-button more-readings" onClick={() => setVisible(visible + 4)}>Show more readings ({answer.results.length - visible})</button>}
     </> : <p className="case-empty">We couldn’t find a passage for those words. Choose an angle above to explore the question, or write down what you want to try below.</p>}
