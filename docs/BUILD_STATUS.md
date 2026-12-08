@@ -15,6 +15,8 @@
 - [x] Add source-to-claim referential integrity checks.
 - [x] Add Human Thought Graph with evidence-labelled edges.
 - [x] Add keyboard-accessible list alternative for graph browsing.
+- [x] Add deterministic Council of Minds retrieval and composition.
+- [x] Add explicit abstention for questions outside the starter pack.
 - [ ] Verify each source edition and quotation.
 - [ ] Promote reviewed content into a production pack.
 - [ ] Add browser IndexedDB reflection storage.
