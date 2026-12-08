@@ -10,6 +10,9 @@
 - [x] Add native accessible dialogs for perspectives and reflection.
 - [x] Add explicit opt-in IndexedDB reflection storage.
 - [x] Move Next.js to patched 16.0.10 baseline.
+- [x] Add versioned knowledge-pack JSON schema.
+- [x] Add source library page with searchable provenance records.
+- [x] Add source-to-claim referential integrity checks.
 - [ ] Verify each source edition and quotation.
 - [ ] Promote reviewed content into a production pack.
 - [ ] Add browser IndexedDB reflection storage.
