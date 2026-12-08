@@ -1,0 +1,7 @@
+data/raw
+data/staging
+data/drafts
+data/workqueue
+local-models
+*.duckdb
+*.duckdb.wal

@@ -1,0 +1,8 @@
+{
+  "pack_id": "indic-mind.starter",
+  "schema_version": "0.1.0",
+  "status": "development",
+  "license": "CC BY 4.0 for authored structure; source licenses recorded per source",
+  "questions": ["fear-and-freedom", "purpose-and-work", "self-and-change"],
+  "note": "This starter pack contains editorially staged records and must pass review gates before production promotion."
+}
