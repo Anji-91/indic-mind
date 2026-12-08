@@ -21,4 +21,4 @@ npm run build
 python scripts/check_static_output.py
 ```
 
-The build must not require Ollama, a private source document, a database, an API key or the founder's laptop.
+The build uses Next.js Webpack mode for a more portable static export on constrained Windows workstations. It must not require Ollama, a private source document, a database, an API key or the founder's laptop.
