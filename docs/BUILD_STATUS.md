@@ -22,10 +22,16 @@
 - [x] Add full private reflection workspace with local list, export and deletion.
 - [x] Add pack unit tests, public-safety scanning and GitHub Actions gates.
 - [x] Add static hosting configuration and post-build route smoke check.
-- [x] Run the full TypeScript check and static export across all application routes.
+- [x] Run the full TypeScript check and static export across all application routes (verified in GitHub Actions for commit `933c092`).
 - [ ] Verify each source edition and quotation.
 - [ ] Promote reviewed content into a production pack.
 - [x] Add browser IndexedDB reflection storage.
-- [ ] Add graph, accessibility automation, performance budgets and CI.
+- [ ] Add graph accessibility automation and performance budgets; CI is now present and green.
+
+## Release verification
+
+- GitHub Actions `Test static website`, `Validate knowledge` and `Security checks` all pass for `933c092`.
+- Local TypeScript, Python unit tests, public-safety scan and knowledge-pack validation pass.
+- The current knowledge pack intentionally remains development-only until source editions, quotations and licensing are reviewed by a human editor.
 
 Current limitation: the UI is a working product shell and evidence-comparison slice, not a claim that the starter content has completed editorial review.
