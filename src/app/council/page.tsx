@@ -1,20 +1,42 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { questions, type Question } from "@/data/indic-mind-starter";
-import { findQuestion, retrieveQuestions } from "@/lib/council";
+import { useEffect, useState } from "react";
+import { questions } from "@/data/indic-mind-starter";
+import { passageCount } from "@/lib/readings";
+import CouncilSession from "./session";
 
-function CouncilPerspective({ question, index }: { question: Question; index: number }) {
-  const perspective = question.perspectives[index];
-  return <article className="council-perspective"><div className="council-perspective-head"><span>{perspective.tradition}</span><small>{perspective.thinker}</small></div><h3>{perspective.position}</h3><p className="council-label">Evidence-grounded summary</p><p>{perspective.evidence}</p><div className="council-source"><span>Source address</span>{perspective.source}</div><p className="council-limit"><strong>Interpretive limit:</strong> {perspective.limitation}</p></article>;
-}
+const examples = [
+  "My manager took credit for my work. Should I speak up?",
+  "I keep comparing myself to friends who earn more.",
+  "My parents want me to choose a different career.",
+];
 
 export default function CouncilPage() {
   const [input, setInput] = useState("");
-  const [active, setActive] = useState<Question>(questions[0]);
-  const [submitted, setSubmitted] = useState(false);
-  const matches = useMemo(() => retrieveQuestions(input), [input]);
-  const answer = submitted ? findQuestion(input) : active;
-
-  return <main className="council-page"><nav className="nav shell"><a className="wordmark" href="/"><span>i</span> indic mind</a><div className="nav-links"><a href="/explore">Explore</a><a href="/council" aria-current="page">Council</a><a href="/library">Library</a><a href="/#method">Method</a></div><a className="quiet-button" href="/">Back to questions <span>↗</span></a></nav><section className="council-hero shell"><p className="eyebrow">Council of minds / browser composition</p><h1>Ask a question.<br /><em>Hear the frames.</em></h1><p>This is not a chatbot and no historical thinker is being ventriloquised. Indic Mind retrieves a matching reviewed-style record, then places its documented perspectives side by side.</p></section><section className="council-workspace shell"><div className="council-query"><label htmlFor="council-input">Your question</label><div className="council-input-row"><input id="council-input" value={input} onChange={(event) => { setInput(event.target.value); setSubmitted(false); }} onKeyDown={(event) => { if (event.key === "Enter") setSubmitted(true); }} placeholder="Try: What can I do with fear?" /><button className="primary-button" onClick={() => setSubmitted(true)}>Compare perspectives <span>↗</span></button></div><p className="council-disclosure"><span>Local retrieval</span> The page searches the approved browser bundle and composes the result deterministically. No question leaves this browser.</p>{input && !submitted && <div className="council-suggestions" aria-live="polite">{matches.length ? matches.map((question) => <button key={question.id} onClick={() => { setActive(question); setInput(question.question); setSubmitted(true); }}>{question.question}</button>) : <span>No matching question in this pack yet.</span>}</div>}</div>{answer ? <div className="council-answer"><div className="council-answer-heading"><div><p className="eyebrow">Retrieved question</p><h2>{answer.question}</h2><p>{answer.note}</p></div><span className="retrieval-badge">{answer.perspectives.length} perspectives</span></div><div className="council-grid">{answer.perspectives.map((_, index) => <CouncilPerspective key={`${answer.id}-${index}`} question={answer} index={index} />)}</div><div className="council-reflection"><p className="eyebrow">After the council</p><p>Which assumption does each perspective make? Which one would you test in your own life, and what evidence would change your mind?</p></div></div> : <div className="council-abstain"><p className="eyebrow">No reviewed match</p><h2>Stay with the question.<br /><em>Do not fill the silence.</em></h2><p>The current pack does not contain enough reviewed evidence to compose a council for that question. Try one of the starter questions or return to the library.</p></div>}</section></main>;
+  const [question, setQuestion] = useState("");
+  function begin(value: string) {
+    if (!value.trim()) return;
+    setInput(value);
+    setQuestion(value.trim());
+  }
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("q");
+    const starter = questions.find(item => item.id === id);
+    if (starter) begin(starter.question);
+  }, []);
+  return <main className="council-page">
+    <nav className="nav shell"><a className="wordmark" href="/"><span>i</span> indic mind</a>
+      <div className="nav-links"><a href="/life/">Life</a><a href="/council/" aria-current="page">Council</a><a href="/library/">Library</a></div>
+      <a className="quiet-button" href="/reflect/">My notebook ↗</a></nav>
+    <section className="case-hero shell"><p className="eyebrow">Council of minds</p><h1>What’s on<br /><em>your mind?</em></h1>
+      <p>Bring a decision you’re facing. Read how different traditions approach it, then choose one thing to try.</p></section>
+    <div className="council-workspace shell"><form className="council-query" onSubmit={e => { e.preventDefault(); begin(input); }}>
+      <label htmlFor="council-input">Your situation or question</label><div className="council-input-row">
+        <input id="council-input" value={input} onChange={e => setInput(e.target.value)} maxLength={2000} autoComplete="off" placeholder="I’m torn between…" />
+        <button className="primary-button" disabled={!input.trim()}>Find readings ↗</button></div></form>
+      <p className="case-caption">Your words stay in this browser. Search {passageCount} translated passages and a small collection of editorial readings.</p>
+      {!question && <div className="case-examples"><p className="eyebrow">Try a situation</p>{examples.map(example => <button key={example} onClick={() => begin(example)}>{example} <span>↗</span></button>)}</div>}
+      {question && <CouncilSession key={question} question={question} />}
+    </div>
+  </main>;
 }

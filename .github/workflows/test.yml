@@ -18,6 +18,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run test:readings
       - run: npm run typecheck
       - run: npm run build
       - run: python scripts/check_static_output.py

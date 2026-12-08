@@ -1,6 +1,6 @@
 # Indic Mind
 
-Indic Mind is a local-first philosophical intelligence platform for comparing ideas, evidence and assumptions. The first vertical slice is intentionally small: a question ledger, source-labelled perspectives, a privacy-forward reflection prompt and a static knowledge pack.
+Indic Mind is a local-first philosophical intelligence platform for comparing ideas, evidence and assumptions. Bring a personal dilemma to the Council, compare locally retrieved passages, and record a next step in a private notebook. The original three-question ledger, source library, graph and comparative readings remain available. See [the product assessment and pilot](docs/PRODUCT.md) for the proposed audience and pricing experiment.
 
 ## Local development
 

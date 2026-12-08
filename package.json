@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "validate:pack": "python -m pipeline.indicmind.cli validate",
+    "test:readings": "node --experimental-strip-types --test tests/readings.test.mjs",
     "test:python": "python -m unittest discover -s tests -p \"test_*.py\""
   },
   "dependencies": { "next": "16.5.1", "react": "19.2.0", "react-dom": "19.2.0" },

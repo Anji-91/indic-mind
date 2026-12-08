@@ -19,4 +19,4 @@ export const questions: Question[] = [
   ] }
 ];
 
-export const stats = [["03", "questions mapped"], ["09", "documented perspectives"], ["12", "evidence links"], ["01", "starter pack"]] as const;
+export const stats = [["03", "questions mapped"], ["09", "documented perspectives"], [String(new Set(questions.flatMap(q => q.perspectives.map(p => p.thinker))).size).padStart(2, "0"), "voices in the ledger"], ["01", "starter pack"]] as const;

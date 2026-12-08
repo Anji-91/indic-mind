@@ -1,7 +1,14 @@
 const DB_NAME = "indic-mind-local";
 const STORE_NAME = "reflections";
 
-export type Reflection = { id: number; text: string; savedAt: string };
+export type Decision = { question: string; citations: string[] };
+export type Reflection = {
+  id: number;
+  text: string;
+  savedAt: string;
+  decision?: Decision;
+  followUps?: { savedAt: string; text: string }[];
+};
 
 function openDatabase(): Promise<IDBDatabase> {
   if (typeof indexedDB === "undefined") return Promise.reject(new Error("Browser storage is unavailable."));
@@ -13,14 +20,31 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-export function saveReflection(text: string): Promise<void> {
+export function saveReflection(text: string, decision?: Decision): Promise<void> {
   if (!text.trim()) return Promise.resolve();
   return openDatabase().then((database) => new Promise((resolve, reject) => {
     const transaction = database.transaction(STORE_NAME, "readwrite");
-    transaction.objectStore(STORE_NAME).add({ text: text.trim(), savedAt: new Date().toISOString() });
+    transaction.objectStore(STORE_NAME).add({ text: text.trim(), savedAt: new Date().toISOString(), decision });
     transaction.oncomplete = () => { database.close(); resolve(); };
     transaction.onerror = () => { database.close(); reject(transaction.error); };
   }));
+}
+
+export async function addFollowUp(id: number, text: string): Promise<void> {
+  if (!text.trim()) return;
+  const database = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(STORE_NAME, "readwrite");
+    const store = transaction.objectStore(STORE_NAME);
+    const request = store.get(id);
+    request.onsuccess = () => {
+      const item: Reflection | undefined = request.result;
+      if (!item) { transaction.abort(); return; }
+      store.put({ ...item, followUps: [...(item.followUps ?? []), { savedAt: new Date().toISOString(), text: text.trim() }] });
+    };
+    transaction.oncomplete = () => { database.close(); resolve(); };
+    transaction.onabort = () => { database.close(); reject(transaction.error ?? new Error("Note unavailable.")); };
+  });
 }
 
 export function listReflections(): Promise<Reflection[]> {
