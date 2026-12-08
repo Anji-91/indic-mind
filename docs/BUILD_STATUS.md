@@ -20,6 +20,7 @@
 - [x] Add Philosophical Arena comparisons with assumptions and open questions.
 - [x] Add Life Explorer organized around human concerns.
 - [x] Add full private reflection workspace with local list, export and deletion.
+- [x] Add pack unit tests, public-safety scanning and GitHub Actions gates.
 - [ ] Verify each source edition and quotation.
 - [ ] Promote reviewed content into a production pack.
 - [x] Add browser IndexedDB reflection storage.
