@@ -17,6 +17,7 @@
 - [x] Add keyboard-accessible list alternative for graph browsing.
 - [x] Add deterministic Council of Minds retrieval and composition.
 - [x] Add explicit abstention for questions outside the starter pack.
+- [x] Add Philosophical Arena comparisons with assumptions and open questions.
 - [ ] Verify each source edition and quotation.
 - [ ] Promote reviewed content into a production pack.
 - [ ] Add browser IndexedDB reflection storage.
