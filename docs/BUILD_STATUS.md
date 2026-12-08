@@ -13,6 +13,8 @@
 - [x] Add versioned knowledge-pack JSON schema.
 - [x] Add source library page with searchable provenance records.
 - [x] Add source-to-claim referential integrity checks.
+- [x] Add Human Thought Graph with evidence-labelled edges.
+- [x] Add keyboard-accessible list alternative for graph browsing.
 - [ ] Verify each source edition and quotation.
 - [ ] Promote reviewed content into a production pack.
 - [ ] Add browser IndexedDB reflection storage.
