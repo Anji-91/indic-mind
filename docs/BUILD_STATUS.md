@@ -18,6 +18,7 @@
 - [x] Add deterministic Council of Minds retrieval and composition.
 - [x] Add explicit abstention for questions outside the starter pack.
 - [x] Add Philosophical Arena comparisons with assumptions and open questions.
+- [x] Add Life Explorer organized around human concerns.
 - [ ] Verify each source edition and quotation.
 - [ ] Promote reviewed content into a production pack.
 - [ ] Add browser IndexedDB reflection storage.
