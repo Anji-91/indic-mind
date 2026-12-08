@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indic-mind.org/schemas/knowledge-pack.schema.json",
+  "title": "Indic Mind Philosophy Knowledge Pack",
+  "type": "object",
+  "required": ["pack_id", "schema_version", "status", "sources", "claims", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "pack_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]+$" },
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": { "enum": ["development", "review", "approved", "deprecated"] },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "claims": { "type": "array", "items": { "$ref": "#/$defs/claim" } },
+    "questions": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["source_id", "author", "title", "edition", "license", "redistribute", "attribution", "checksum"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$" },
+        "author": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "edition": { "type": "string", "minLength": 1 },
+        "translator": { "type": "string" },
+        "original_language": { "type": "string" },
+        "location": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "redistribute": { "type": "boolean" },
+        "attribution": { "type": "string", "minLength": 1 },
+        "checksum": { "type": "string", "minLength": 1 },
+        "attribution_uncertainty": { "type": "string" }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["claim_id", "text", "source_ids", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$" },
+        "text": { "type": "string", "minLength": 1 },
+        "source_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "review_status": { "enum": ["candidate", "reviewed", "approved", "rejected"] },
+        "interpretation_note": { "type": "string" }
+      }
+    }
+  }
+}
