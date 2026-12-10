@@ -75,12 +75,12 @@ button:disabled { opacity: .55; cursor: default; }
       offset-path: ellipse(36% 34% at 50% 50%);
       offset-anchor: center;
       offset-rotate: 0deg;
-      animation: idea-revolve 40s linear infinite;
+      animation: idea-revolve 40s linear var(--orbit-delay, 0s) infinite;
     }
-    .hero-diagram .node-top { animation-delay: -30s; }
-    .hero-diagram .node-right { animation-delay: 0s; }
-    .hero-diagram .node-bottom { animation-delay: -10s; }
-    .hero-diagram .node-left { animation-delay: -20s; }
+    .hero-diagram .node-top { --orbit-delay: -30s; }
+    .hero-diagram .node-right { --orbit-delay: 0s; }
+    .hero-diagram .node-bottom { --orbit-delay: -10s; }
+    .hero-diagram .node-left { --orbit-delay: -20s; }
     .hero-diagram:hover .diagram-node { animation-play-state: paused; }
   }
 }
