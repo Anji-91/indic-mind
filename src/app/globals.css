@@ -81,7 +81,7 @@ button:disabled { opacity: .55; cursor: default; }
     .hero-diagram .node-right { --orbit-delay: 0s; }
     .hero-diagram .node-bottom { --orbit-delay: -10s; }
     .hero-diagram .node-left { --orbit-delay: -20s; }
-    .hero-diagram:hover .diagram-node { animation-play-state: paused; }
+    .hero-diagram:hover .diagram-node:not(.node-center) { animation-play-state: paused; }
   }
 }
 
