@@ -1,5 +1,6 @@
 "use client";
 
+import "../extras.css";
 import { useEffect, useState } from "react";
 import { questions } from "@/data/indic-mind-starter";
 import { passageCount } from "@/lib/readings";
@@ -26,9 +27,7 @@ export default function CouncilPage() {
     if (starter) begin(starter.question);
   }, []);
   return <main className="council-page">
-    <nav className="nav shell"><a className="wordmark" href="/"><span>i</span> indic mind</a>
-      <div className="nav-links"><a href="/life/">Life</a><a href="/council/" aria-current="page">Council</a><a href="/library/">Library</a></div>
-      <a className="quiet-button" href="/reflect/">My notebook ↗</a></nav>
+
     <section className="case-hero shell"><p className="eyebrow">Council of minds</p><h1>What’s on<br /><em>your mind?</em></h1>
       <p>Bring a decision you’re facing. Compare a philosophical text with a practitioner’s experience, then choose one thing to try.</p></section>
     <div className="council-workspace shell"><form className="council-query" onSubmit={e => { e.preventDefault(); begin(input); }}>

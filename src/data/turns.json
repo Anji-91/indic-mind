@@ -1,0 +1,702 @@
+{
+  "comparison": {
+    "choices": [
+      "Call to celebrate tonight",
+      "Give myself a day"
+    ],
+    "twist": "Your friend admits they are afraid the offer will come between you."
+  },
+  "identity": {
+    "choices": [
+      "Keep an old promise",
+      "Renegotiate it"
+    ],
+    "twist": "Your friend chose where to live because ten years ago you promised to start a business together."
+  },
+  "focus": {
+    "choices": [
+      "Put my phone in another room",
+      "Practise leaving it untouched"
+    ],
+    "twist": "The messages you keep checking are from the person reviewing your work today."
+  },
+  "criticism": {
+    "choices": [
+      "Correct it quietly",
+      "Tell the whole team"
+    ],
+    "twist": "A new colleague just copied your method into a training guide."
+  },
+  "anger": {
+    "choices": [
+      "Reply now",
+      "Wait until tomorrow"
+    ],
+    "twist": "A colleague has been copied in and may act on a false claim tonight."
+  },
+  "ambition": {
+    "choices": [
+      "Check the response tonight",
+      "Hide the numbers for a week"
+    ],
+    "twist": "The comments include suggestions from the first people who actually used your work."
+  },
+  "change": {
+    "choices": [
+      "Try to recreate an old tradition",
+      "Start a new one"
+    ],
+    "twist": "A child who just moved into your old house asks how your street used to celebrate."
+  },
+  "credit": {
+    "choices": [
+      "Correct the record now",
+      "Speak privately later"
+    ],
+    "twist": "This is the last meeting before the client chooses who will lead the next phase."
+  },
+  "promotion": {
+    "choices": [
+      "Take the role and negotiate later",
+      "Wait for written authority"
+    ],
+    "twist": "Your predecessor leaves in a month, but the team has already lost two leads to the same arrangement."
+  },
+  "late": {
+    "choices": [
+      "Log off on time",
+      "Stay online with the team"
+    ],
+    "twist": "A new hire is copying your hours because they think staying late is compulsory."
+  },
+  "dream": {
+    "choices": [
+      "Take the steady offer",
+      "Wait for the apprenticeship"
+    ],
+    "twist": "The apprenticeship offers a stipend, but it would mean moving away from someone you care for."
+  },
+  "delegate": {
+    "choices": [
+      "Keep their version",
+      "Rewrite it myself"
+    ],
+    "twist": "The client will ask the junior colleague to explain every sentence in person."
+  },
+  "mistake": {
+    "choices": [
+      "Send a correction today",
+      "Correct it in the next report"
+    ],
+    "twist": "A different team gets fewer resources if your current figure stands."
+  },
+  "mentor": {
+    "choices": [
+      "Share my notes",
+      "Keep them until interviews end"
+    ],
+    "twist": "Your rival prepared the free guide you used to enter the first round."
+  },
+  "purpose": {
+    "choices": [
+      "Ask to change teams",
+      "Reshape my current role"
+    ],
+    "twist": "A user has invited you to watch how your product helps them at work."
+  },
+  "quit": {
+    "choices": [
+      "Give it one last month",
+      "Close the project"
+    ],
+    "twist": "One small school will try your prototype if you commit to supporting it for a year."
+  },
+  "offer": {
+    "choices": [
+      "Keep my word",
+      "Reopen the decision"
+    ],
+    "twist": "The first team quietly changed the job description after you accepted."
+  },
+  "feedback": {
+    "choices": [
+      "Ask for a blunt assessment",
+      "Ask for a stretch assignment"
+    ],
+    "twist": "Your supervisor gives detailed criticism to everyone else but says they want to protect your confidence."
+  },
+  "burnout": {
+    "choices": [
+      "Keep my day off",
+      "Cover one more shift"
+    ],
+    "twist": "The only other volunteer has covered three weekends without telling anyone."
+  },
+  "automation": {
+    "choices": [
+      "Ship the script",
+      "Keep the manual task for now"
+    ],
+    "twist": "An apprentice suggests using the saved time to learn how to maintain the script."
+  },
+  "passion": {
+    "choices": [
+      "Accept a few orders",
+      "Keep Sundays free"
+    ],
+    "twist": "A single commission would pay for a year of studio access, but the customer wants copies of your least favourite design."
+  },
+  "expert": {
+    "choices": [
+      "Object in the meeting",
+      "Verify it first"
+    ],
+    "twist": "The figure came from a source you recommended and the vote is in two minutes."
+  },
+  "office": {
+    "choices": [
+      "Return two days a week",
+      "Offer remote mentoring"
+    ],
+    "twist": "One trainee confides that asking for help publicly is the hardest part."
+  },
+  "salary": {
+    "choices": [
+      "Share the exact number",
+      "Share the pay range"
+    ],
+    "twist": "The range covers a twofold difference, and your colleague needs evidence before tomorrow’s review."
+  },
+  "deadline": {
+    "choices": [
+      "Promise the date",
+      "Give a range"
+    ],
+    "twist": "The client would rather wait another week than rearrange their plans twice."
+  },
+  "parents": {
+    "choices": [
+      "Tell them privately first",
+      "Correct the family announcement"
+    ],
+    "twist": "A cousin has already turned down an opportunity because they think you took it."
+  },
+  "secret": {
+    "choices": [
+      "Keep the confidence",
+      "Insist the others know today"
+    ],
+    "twist": "One flatmate must pay a non-refundable deposit this afternoon."
+  },
+  "apology": {
+    "choices": [
+      "Apologise first",
+      "Wait until we can talk together"
+    ],
+    "twist": "Your sibling has already told the family that an apology would prove the whole argument was your fault."
+  },
+  "visit": {
+    "choices": [
+      "Keep the weekend visit",
+      "Call and reschedule"
+    ],
+    "twist": "Your parent has quietly arranged a reunion with a relative who is leaving the country."
+  },
+  "friendship": {
+    "choices": [
+      "Offer a shorter plan",
+      "Let them make the next move"
+    ],
+    "twist": "They have been working evenings so they can afford to visit you."
+  },
+  "advice": {
+    "choices": [
+      "Offer a practical suggestion",
+      "Just listen"
+    ],
+    "twist": "Your sister says she is embarrassed to ask for help with something you do every day."
+  },
+  "invite": {
+    "choices": [
+      "Invite them with a clear boundary",
+      "Leave them off the list"
+    ],
+    "twist": "Another guest says they will stay away if the mocking starts again."
+  },
+  "envy": {
+    "choices": [
+      "Tell them tonight",
+      "Wait until after the celebration"
+    ],
+    "twist": "Your partner notices your silence and asks whether they did something wrong."
+  },
+  "distance": {
+    "choices": [
+      "Make the next call",
+      "Wait for them to call"
+    ],
+    "twist": "They are always the first person to show up when you need practical help."
+  },
+  "borrow": {
+    "choices": [
+      "Lend it with a return time",
+      "Say no this time"
+    ],
+    "twist": "They need it to complete a project that will earn them their first fee."
+  },
+  "wedding": {
+    "choices": [
+      "Go with a modest gift",
+      "Celebrate from home"
+    ],
+    "twist": "The couple offers to cover your travel from a fund reserved for guests who cannot afford it."
+  },
+  "debate": {
+    "choices": [
+      "Challenge the remark now",
+      "Speak privately afterward"
+    ],
+    "twist": "Your cousin messages you under the table asking you to step in."
+  },
+  "forgive": {
+    "choices": [
+      "Meet for coffee",
+      "Accept the apology from a distance"
+    ],
+    "twist": "They have asked for the meeting to be kept secret from the others affected."
+  },
+  "roommate": {
+    "choices": [
+      "Split the planning too",
+      "Trade planning for another chore"
+    ],
+    "twist": "Your housemate has quietly handled every conversation with the landlord."
+  },
+  "tradition": {
+    "choices": [
+      "Lead it for my grandparent",
+      "Offer a different role"
+    ],
+    "twist": "The ceremony includes a personal declaration you no longer believe."
+  },
+  "reunion": {
+    "choices": [
+      "Write a short greeting",
+      "Leave the past alone"
+    ],
+    "twist": "You find their last letter asking for space until they contact you."
+  },
+  "praise": {
+    "choices": [
+      "Celebrate the result",
+      "Talk about how she played"
+    ],
+    "twist": "She says everyone praises her kindness but nobody notices how hard she trains."
+  },
+  "gossip": {
+    "choices": [
+      "Warn my friend now",
+      "Verify the story first"
+    ],
+    "twist": "The rumour comes from someone who has used you to spread a false story before."
+  },
+  "boundary": {
+    "choices": [
+      "Leave the chat",
+      "Mute it and check daily"
+    ],
+    "twist": "Your grandfather only knows how to reach you through this group."
+  },
+  "scholarship": {
+    "choices": [
+      "Use exam scores alone",
+      "Consider opportunity too"
+    ],
+    "twist": "The higher scorer worked evenings as well, but the application form never asked."
+  },
+  "queue": {
+    "choices": [
+      "Join my friend",
+      "Go to the back"
+    ],
+    "twist": "You left the queue to bring water for several people waiting in the heat. The other three just arrived."
+  },
+  "referral": {
+    "choices": [
+      "Refer my cousin",
+      "Stay out of the selection"
+    ],
+    "twist": "Your recommendation guarantees an interview that would otherwise go to a randomly chosen applicant."
+  },
+  "vote": {
+    "choices": [
+      "Follow the vote",
+      "Reopen the decision"
+    ],
+    "twist": "The two excluded members organised the club’s first year and paid the venue deposit."
+  },
+  "fees": {
+    "choices": [
+      "Charge equal fees",
+      "Offer sliding fees"
+    ],
+    "twist": "To qualify for a lower fee, students would have to disclose family income to their classmates."
+  },
+  "donate": {
+    "choices": [
+      "Support the library",
+      "Support the school"
+    ],
+    "twist": "Another donor will match every contribution to the library today."
+  },
+  "boycott": {
+    "choices": [
+      "Join and challenge the tactic",
+      "Organise a separate protest"
+    ],
+    "twist": "The people most affected by the cause have asked supporters to stay united."
+  },
+  "language": {
+    "choices": [
+      "Use the common language",
+      "Pause for translation"
+    ],
+    "twist": "The people usually asked to translate say they miss their turn to speak."
+  },
+  "gatekeeping": {
+    "choices": [
+      "Keep the initiation",
+      "Replace it"
+    ],
+    "twist": "Former members say the initiation was the one place they formed friendships across social groups."
+  },
+  "public": {
+    "choices": [
+      "Post a redacted clip",
+      "Keep it for a private complaint"
+    ],
+    "twist": "The clip begins seconds after a remark of yours that changes the meaning of the exchange."
+  },
+  "uniform": {
+    "choices": [
+      "Keep one uniform",
+      "Allow several alternatives"
+    ],
+    "twist": "Students say the old freedom to choose exposed who could afford expensive brands."
+  },
+  "room": {
+    "choices": [
+      "Split the time equally",
+      "Give priority by need"
+    ],
+    "twist": "The student with the earliest exam also has access to a quiet library nearby."
+  },
+  "credit-list": {
+    "choices": [
+      "List the designer first",
+      "List the troubleshooter first"
+    ],
+    "twist": "The designer has already secured a position. The other researcher needs first authorship to qualify for one."
+  },
+  "scholar": {
+    "choices": [
+      "Make the notes free",
+      "Reserve them for members"
+    ],
+    "twist": "Membership fees pay for accessible versions that several students need."
+  },
+  "exception": {
+    "choices": [
+      "Make an exception",
+      "Keep the deadline"
+    ],
+    "twist": "Another applicant had the same outage and walked an hour to submit on time."
+  },
+  "anonymous": {
+    "choices": [
+      "Allow anonymous reports",
+      "Require confidential names"
+    ],
+    "twist": "A previous anonymous complaint described a real problem but identified the wrong supervisor."
+  },
+  "library": {
+    "choices": [
+      "Keep it on the open shelf",
+      "Move it to a contextual collection"
+    ],
+    "twist": "The contextual collection is only accessible by asking the librarian in person."
+  },
+  "campaign": {
+    "choices": [
+      "Remain and argue for change",
+      "Withdraw my support"
+    ],
+    "twist": "Your name is printed on a leaflet endorsing the very demand you oppose."
+  },
+  "chores": {
+    "choices": [
+      "Publish the leaderboard",
+      "Thank volunteers privately"
+    ],
+    "twist": "The board counts meals served but ignores cleaning and planning."
+  },
+  "labels": {
+    "choices": [
+      "Plan an exhibition",
+      "Keep drawing privately"
+    ],
+    "twist": "A community centre offers you a wall on condition that you show unfinished work too."
+  },
+  "accent": {
+    "choices": [
+      "Learn the preferred accent",
+      "Keep speaking as I do"
+    ],
+    "twist": "A younger colleague says hearing your accent in meetings helped them speak up."
+  },
+  "belief": {
+    "choices": [
+      "Keep the teaching for now",
+      "Suspend judgment"
+    ],
+    "twist": "Two elders you trust explain the same teaching in opposite ways."
+  },
+  "success": {
+    "choices": [
+      "Accept the offer",
+      "Turn it down"
+    ],
+    "twist": "The role gives you time each week for a cause you have supported for years."
+  },
+  "memory": {
+    "choices": [
+      "Stand by my recollection",
+      "Leave the facts open"
+    ],
+    "twist": "A voice note confirms your exact words, but the tone sounds different from what you remember."
+  },
+  "past": {
+    "choices": [
+      "Leave the original untouched",
+      "Add a public correction"
+    ],
+    "twist": "A teacher is assigning the article as a statement of what you believe today."
+  },
+  "beauty": {
+    "choices": [
+      "Watch the scene again",
+      "Take a break from it"
+    ],
+    "twist": "A friend points out that the scene closely resembles a loss you rarely discuss."
+  },
+  "faith": {
+    "choices": [
+      "Ask the group openly",
+      "Explore the question privately"
+    ],
+    "twist": "Another member tells you they have been hoping someone would ask the same question."
+  },
+  "community": {
+    "choices": [
+      "Stay and disagree",
+      "Find a new circle"
+    ],
+    "twist": "The organiser offers you the next session if you defend the position you disagree with."
+  },
+  "alone": {
+    "choices": [
+      "Make plans with someone",
+      "Stay with the quiet"
+    ],
+    "twist": "You realise you have cancelled three solo plans this week to avoid this feeling."
+  },
+  "regret": {
+    "choices": [
+      "Explore moving again",
+      "Invest in the place I chose"
+    ],
+    "twist": "The person whose life you envied in the other city is considering moving to yours."
+  },
+  "talent": {
+    "choices": [
+      "Try the course",
+      "Choose a different subject"
+    ],
+    "twist": "The instructor offers a trial week where mistakes are discussed without grades."
+  },
+  "identity-online": {
+    "choices": [
+      "Change what I publish",
+      "Start a separate page"
+    ],
+    "twist": "A reader says your humour was the only reason they felt comfortable approaching serious topics."
+  },
+  "choice": {
+    "choices": [
+      "Choose a long commitment",
+      "Keep exploring"
+    ],
+    "twist": "Several people want to build on your work but need a year of continuity."
+  },
+  "home-language": {
+    "choices": [
+      "Join a language class",
+      "Learn through family conversations"
+    ],
+    "twist": "The class teaches a formal variety your grandparents rarely speak."
+  },
+  "taste": {
+    "choices": [
+      "Give it another chance",
+      "Trust my first reaction"
+    ],
+    "twist": "You learn the performance was a parody of a work you have never seen."
+  },
+  "strength": {
+    "choices": [
+      "Ask a friend for help",
+      "Handle the move myself"
+    ],
+    "twist": "The friend you would ask has been looking for a way to repay a favour."
+  },
+  "new-city": {
+    "choices": [
+      "Try a very different role",
+      "Let change happen gradually"
+    ],
+    "twist": "An old classmate is joining the same college and introducing you as the quiet one."
+  },
+  "meaning": {
+    "choices": [
+      "Protect my current routine",
+      "Join a larger project"
+    ],
+    "twist": "Your neighbour describes how much your small daily check-ins have mattered."
+  },
+  "notifications": {
+    "choices": [
+      "Silence everything for an hour",
+      "Keep one channel open"
+    ],
+    "twist": "The teammate who asks for instant replies rarely responds to your own questions until evening."
+  },
+  "reading": {
+    "choices": [
+      "Buy the next book",
+      "Finish one I own"
+    ],
+    "twist": "Three friends are starting a discussion group around the new book tonight."
+  },
+  "planning": {
+    "choices": [
+      "Start the assignment now",
+      "Revise the plan once more"
+    ],
+    "twist": "A teammate has changed the brief, and the hardest section is no longer required."
+  },
+  "silence": {
+    "choices": [
+      "Walk without audio",
+      "Keep listening"
+    ],
+    "twist": "The recording is a conversation with a family member whose voice you rarely hear."
+  },
+  "news": {
+    "choices": [
+      "Keep following updates",
+      "Go to the meeting"
+    ],
+    "twist": "The organisers ask for one volunteer to monitor updates and flag only actionable changes."
+  },
+  "practice": {
+    "choices": [
+      "Reset the counter",
+      "Keep counting practice days"
+    ],
+    "twist": "The day you missed was spent teaching a friend the very skill you practise."
+  },
+  "music": {
+    "choices": [
+      "Repeat the difficult passage",
+      "Play through the whole song"
+    ],
+    "twist": "The performance is tomorrow and the rest of the group needs to practise recovering from mistakes."
+  },
+  "speed": {
+    "choices": [
+      "Keep the faster pace",
+      "Slow down and take notes"
+    ],
+    "twist": "You are reading to select one book for careful study, rather than to master all of them."
+  },
+  "facts": {
+    "choices": [
+      "Share it with a caveat",
+      "Wait for the study"
+    ],
+    "twist": "The chart’s creator asks readers to pause sharing while they check a labelling error."
+  },
+  "routine": {
+    "choices": [
+      "Add more structure",
+      "Remove a rule"
+    ],
+    "twist": "The most frequent interruption is a family responsibility you cannot reschedule."
+  },
+  "tidy": {
+    "choices": [
+      "Clear the desk first",
+      "Start working immediately"
+    ],
+    "twist": "Yesterday’s messy notes contain the only record of a promising idea."
+  },
+  "boredom": {
+    "choices": [
+      "Look for patterns by hand",
+      "Ask to rotate tasks"
+    ],
+    "twist": "An experienced colleague says the records contain a rare error that automated checks miss."
+  },
+  "pause": {
+    "choices": [
+      "Reply now",
+      "Sleep on it"
+    ],
+    "twist": "The reviewer has invited you to correct factual errors before publication in an hour."
+  },
+  "priorities": {
+    "choices": [
+      "Keep my own deadline",
+      "Help someone else first"
+    ],
+    "twist": "One five-minute answer would let three other people finish their tasks."
+  },
+  "course": {
+    "choices": [
+      "Finish the modules",
+      "Leave the course"
+    ],
+    "twist": "A classmate has been relying on your weekly practice sessions to keep going."
+  },
+  "perfection": {
+    "choices": [
+      "Send the draft now",
+      "Make one more revision"
+    ],
+    "twist": "The reader must forward it without edits to someone unfamiliar with your project."
+  },
+  "retreat": {
+    "choices": [
+      "Book the retreat",
+      "Try a week at home"
+    ],
+    "twist": "Your home is also a shared workspace where you have no say over noise."
+  },
+  "multitask": {
+    "choices": [
+      "Put the phone away",
+      "Ask to pause the story"
+    ],
+    "twist": "The message is from someone arranging a surprise for the friend sitting across from you."
+  }
+}

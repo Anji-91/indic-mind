@@ -1,0 +1,1583 @@
+[
+  {
+    "slug": "credit",
+    "title": "Should I correct my manager in public?",
+    "scene": "Your manager credits someone else for your analysis during a client call.",
+    "views": [
+      {
+        "thinker": "ambedkar",
+        "text": "Who repeatedly gets access to visible work? Check whether the pattern follows rank or background."
+      },
+      {
+        "thinker": "aristotle",
+        "text": "Courage needs timing. Compare a brief factual correction now with a private conversation after the call."
+      }
+    ],
+    "prompt": "What will you say if the meeting ends without a correction?",
+    "topic": "Work"
+  },
+  {
+    "slug": "promotion",
+    "title": "Should I accept a title without authority?",
+    "scene": "You would be responsible for delivery while your predecessor still makes every staffing decision.",
+    "views": [
+      {
+        "thinker": "locke",
+        "text": "List the powers the team would actually delegate to you. Can you honour the trust attached to the title?"
+      },
+      {
+        "thinker": "sartre",
+        "text": "A job description can hide room to negotiate. What could you refuse or redefine before accepting?"
+      }
+    ],
+    "prompt": "Which decision must be yours for the role to be workable?",
+    "topic": "Work"
+  },
+  {
+    "slug": "late",
+    "title": "Do I stay late to look committed?",
+    "scene": "Your work is finished but the team lead checks who is online at nine.",
+    "views": [
+      {
+        "thinker": "rousseau",
+        "text": "If nobody saw the green dot, would another hour have any value?"
+      },
+      {
+        "thinker": "marx",
+        "text": "Who owns the extra hour when the company can quietly extend the day through informal expectations?"
+      }
+    ],
+    "prompt": "What shared rule about availability would you propose?",
+    "topic": "Work"
+  },
+  {
+    "slug": "dream",
+    "title": "Do I choose the safe job or the craft I love?",
+    "scene": "A steady offer expires before an apprenticeship announces its shortlist.",
+    "views": [
+      {
+        "thinker": "epicurus",
+        "text": "Name the basic needs the salary would secure. Which fears concern status beyond those needs?"
+      },
+      {
+        "thinker": "kierkegaard",
+        "text": "A life kept permanently open has its own cost. Which commitment would you be willing to renew on a bad day?"
+      }
+    ],
+    "prompt": "What would make the risk bearable?",
+    "topic": "Work"
+  },
+  {
+    "slug": "delegate",
+    "title": "Should I redo a junior colleague’s work?",
+    "scene": "The report is accurate but their writing sounds nothing like yours.",
+    "views": [
+      {
+        "thinker": "laozi",
+        "text": "Leave the report alone for an hour. What real problem would your intervention solve?"
+      },
+      {
+        "thinker": "xunzi",
+        "text": "Conventions can teach a shared craft. Identify one standard a new writer deserves to learn explicitly."
+      }
+    ],
+    "prompt": "Which edit would help the next report?",
+    "topic": "Work"
+  },
+  {
+    "slug": "mistake",
+    "title": "Do I disclose a mistake no one noticed?",
+    "scene": "An error in last week’s report slightly exaggerates your team’s progress.",
+    "views": [
+      {
+        "thinker": "kant",
+        "text": "Could shared reporting survive a rule permitting silent errors whenever they flatter the author?"
+      },
+      {
+        "thinker": "bentham",
+        "text": "Trace who will rely on the figure and what disruption a correction would cause. Is there a low-cost way to reach them?"
+      }
+    ],
+    "prompt": "Who needs the corrected number first?",
+    "topic": "Work"
+  },
+  {
+    "slug": "mentor",
+    "title": "Should I mentor a rival?",
+    "scene": "Only one fellowship is open and another applicant asks for your interview notes.",
+    "views": [
+      {
+        "thinker": "mencius",
+        "text": "Recall the last time you were the newcomer. How far does that concern extend in a competition?"
+      },
+      {
+        "thinker": "rawls",
+        "text": "Design a policy on shared preparation before you know which applicant has better connections."
+      }
+    ],
+    "prompt": "What could everyone access on equal terms?",
+    "topic": "Work"
+  },
+  {
+    "slug": "purpose",
+    "title": "Why does a good job feel empty?",
+    "scene": "You are well paid but have never met anyone who uses your work.",
+    "views": [
+      {
+        "thinker": "marx",
+        "text": "Identify where you lost a say in the product and the process. Which decision could be returned to the team?"
+      },
+      {
+        "thinker": "camus",
+        "text": "Even with no final guarantee of purpose, which daily task could you choose to take seriously?"
+      }
+    ],
+    "prompt": "What would you change about an ordinary Tuesday?",
+    "topic": "Work"
+  },
+  {
+    "slug": "quit",
+    "title": "When is it time to leave a project?",
+    "scene": "Three years of weekends have produced a prototype nobody uses.",
+    "views": [
+      {
+        "thinker": "james",
+        "text": "What observable difference would another month of work make for one user?"
+      },
+      {
+        "thinker": "nietzsche",
+        "text": "Examine the pride attached to being someone who never quits. Whose approval keeps that value alive?"
+      }
+    ],
+    "prompt": "What evidence would justify stopping?",
+    "topic": "Work"
+  },
+  {
+    "slug": "offer",
+    "title": "May I withdraw after accepting an offer?",
+    "scene": "A better opportunity arrives after you gave your word to a small team.",
+    "views": [
+      {
+        "thinker": "kant",
+        "text": "What could an employer reasonably rely on if everyone treated acceptance as provisional?"
+      },
+      {
+        "thinker": "mill",
+        "text": "Your choice of work shapes your life. Identify specific harms to others that a prompt withdrawal could reduce."
+      }
+    ],
+    "prompt": "Which costs of changing your mind can you take responsibility for?",
+    "topic": "Work"
+  },
+  {
+    "slug": "feedback",
+    "title": "Should I ask for harsher feedback?",
+    "scene": "Your supervisor says everything is fine, yet important assignments go elsewhere.",
+    "views": [
+      {
+        "thinker": "socrates",
+        "text": "Ask what good work means here and request an example that separates fine from excellent."
+      },
+      {
+        "thinker": "wollstonecraft",
+        "text": "Check who receives demanding coaching and who is merely praised for being easy to manage."
+      }
+    ],
+    "prompt": "What question would get you a concrete example?",
+    "topic": "Work"
+  },
+  {
+    "slug": "burnout",
+    "title": "Can I rest while the team is busy?",
+    "scene": "You covered two weekends and the next volunteer shift is empty.",
+    "views": [
+      {
+        "thinker": "marcus-aurelius",
+        "text": "Cooperation includes keeping yourself able to contribute next week. What is your fair part today?"
+      },
+      {
+        "thinker": "beauvoir",
+        "text": "Whose plans get interrupted every time the rota fails? Count who has the freedom to say no."
+      }
+    ],
+    "prompt": "What rotation would you accept for a month?",
+    "topic": "Work"
+  },
+  {
+    "slug": "automation",
+    "title": "Should I automate a colleague’s favourite task?",
+    "scene": "A script could save hours but remove the part of the job where an apprentice learns the system.",
+    "views": [
+      {
+        "thinker": "bentham",
+        "text": "Include the time saved by the whole team and the long-term cost of lost training."
+      },
+      {
+        "thinker": "zhuangzi",
+        "text": "An expert learns to notice subtle resistance through practice. Which cases would a beginner still need to handle by hand?"
+      }
+    ],
+    "prompt": "What would you keep in the training process?",
+    "topic": "Work"
+  },
+  {
+    "slug": "passion",
+    "title": "Must a hobby become a business?",
+    "scene": "Friends want a price list for the pottery you make on quiet Sundays.",
+    "views": [
+      {
+        "thinker": "epicurus",
+        "text": "Imagine the new wants created by deadlines, packaging and customer reviews. Is the extra income worth the disturbance?"
+      },
+      {
+        "thinker": "sartre",
+        "text": "The label amateur can become a refuge from testing your abilities. Which experiment would you freely choose?"
+      }
+    ],
+    "prompt": "What limit would protect your enjoyment?",
+    "topic": "Work"
+  },
+  {
+    "slug": "expert",
+    "title": "Should I speak when I am only partly sure?",
+    "scene": "A meeting is about to adopt an estimate you suspect is wrong.",
+    "views": [
+      {
+        "thinker": "kumaarila",
+        "text": "Ordinary testimony can carry weight until there is a reason for doubt. Name the specific reason here."
+      },
+      {
+        "thinker": "dharmakiirti",
+        "text": "Separate what you observed from the inference about the estimate. Can you demonstrate the connection?"
+      }
+    ],
+    "prompt": "How could you express the uncertainty accurately?",
+    "topic": "Work"
+  },
+  {
+    "slug": "office",
+    "title": "Do I go back to the office for my team?",
+    "scene": "You work better at home but two trainees say they rarely get help.",
+    "views": [
+      {
+        "thinker": "mozi",
+        "text": "Give the trainees’ lost learning as much attention as your own lost focus."
+      },
+      {
+        "thinker": "james",
+        "text": "What difference would two scheduled mentoring hours make compared with a full commute?"
+      }
+    ],
+    "prompt": "Which result will you check after a week?",
+    "topic": "Work"
+  },
+  {
+    "slug": "salary",
+    "title": "Should I share my salary with a coworker?",
+    "scene": "A colleague suspects a pay gap. You prefer to keep the figure private.",
+    "views": [
+      {
+        "thinker": "ambedkar",
+        "text": "Secrecy can protect a hierarchy. What collective evidence would make unequal treatment visible?"
+      },
+      {
+        "thinker": "mill",
+        "text": "You have a claim to direct your personal disclosures. Could you share a range or pay criteria voluntarily?"
+      }
+    ],
+    "prompt": "What would you be comfortable making public?",
+    "topic": "Work"
+  },
+  {
+    "slug": "deadline",
+    "title": "Do I promise a deadline I might miss?",
+    "scene": "Your team wants a confident date before testing the hardest part.",
+    "views": [
+      {
+        "thinker": "hume",
+        "text": "Past deliveries support an expectation, but what changed in this project?"
+      },
+      {
+        "thinker": "kant",
+        "text": "If everyone disguised an estimate as a guarantee, what would the promise communicate?"
+      }
+    ],
+    "prompt": "How would you distinguish a target from a commitment?",
+    "topic": "Work"
+  },
+  {
+    "slug": "parents",
+    "title": "How do I tell my parents I disagree?",
+    "scene": "Your family announced your career plans to relatives without asking you.",
+    "views": [
+      {
+        "thinker": "confucius",
+        "text": "A respectful form of disagreement can preserve the relationship. Which private setting would let them hear you?"
+      },
+      {
+        "thinker": "wollstonecraft",
+        "text": "A choice made for you can keep your judgment from developing. Which part must you decide yourself?"
+      }
+    ],
+    "prompt": "Write the first two sentences.",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "secret",
+    "title": "Should I keep a friend’s secret?",
+    "scene": "A friend plans to leave a shared flat and asks you to keep quiet while the others renew.",
+    "views": [
+      {
+        "thinker": "kant",
+        "text": "Could anyone make a meaningful commitment to renew if significant facts were routinely withheld?"
+      },
+      {
+        "thinker": "adam-smith",
+        "text": "Imagine hearing the story from each flatmate with equal sympathy. What interval for disclosure seems defensible?"
+      }
+    ],
+    "prompt": "What deadline could you suggest to your friend?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "apology",
+    "title": "Can I apologise without accepting all the blame?",
+    "scene": "Both of you shouted. Your sibling insists you started it.",
+    "views": [
+      {
+        "thinker": "buddha",
+        "text": "Notice how the need to protect a story about yourself competes with admitting a particular action."
+      },
+      {
+        "thinker": "aristotle",
+        "text": "A fitting apology names the wrong in proportion. Avoid both minimising it and accepting what you did not do."
+      }
+    ],
+    "prompt": "Which sentence owns only your part?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "visit",
+    "title": "How often should I visit home?",
+    "scene": "Every visit means missing a weekend with your partner, yet a parent feels forgotten.",
+    "views": [
+      {
+        "thinker": "confucius",
+        "text": "A regular family ritual can carry care even when the visit is short."
+      },
+      {
+        "thinker": "beauvoir",
+        "text": "Whose time has become automatically available to everyone else? Include your partner’s projects in the decision."
+      }
+    ],
+    "prompt": "What arrangement could all three of you revise?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "friendship",
+    "title": "Can a friendship survive different ambitions?",
+    "scene": "Your closest friend now works every evening and turns down every invitation.",
+    "views": [
+      {
+        "thinker": "aristotle",
+        "text": "Ask which shared activity once let you appreciate each other’s character. Could a smaller version survive?"
+      },
+      {
+        "thinker": "nagarjuna",
+        "text": "A friendship depends on routines and circumstances. Which changed conditions are you interpreting as rejection?"
+      }
+    ],
+    "prompt": "What invitation would make room for their new life?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "advice",
+    "title": "Should I give advice nobody asked for?",
+    "scene": "Your sister keeps telling you about a problem and ignoring your solutions.",
+    "views": [
+      {
+        "thinker": "laozi",
+        "text": "What happens if you leave enough space for her own response to emerge?"
+      },
+      {
+        "thinker": "mencius",
+        "text": "Concern can motivate practical help. Ask whether listening or a specific offer would actually meet the need."
+      }
+    ],
+    "prompt": "How will you ask what kind of help she wants?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "invite",
+    "title": "Must I invite the relative who mocks me?",
+    "scene": "A family celebration is approaching and the guest list has become a dispute.",
+    "views": [
+      {
+        "thinker": "confucius",
+        "text": "Consider what the occasion asks people to do for one another, including what courtesy the guest owes you."
+      },
+      {
+        "thinker": "epictetus",
+        "text": "You cannot govern the guest’s opinion. You can decide the terms on which you host."
+      }
+    ],
+    "prompt": "What limit could you communicate before the gathering?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "envy",
+    "title": "Should I admit I feel jealous?",
+    "scene": "Your partner’s good news touches a goal you quietly abandoned.",
+    "views": [
+      {
+        "thinker": "spinoza",
+        "text": "Trace the feeling to a comparison and an old disappointment before assigning anyone blame."
+      },
+      {
+        "thinker": "adam-smith",
+        "text": "Imagine receiving the confession during a celebration. When would honesty feel considerate?"
+      }
+    ],
+    "prompt": "Which feeling belongs in tonight’s conversation?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "distance",
+    "title": "Should I keep a long-distance friendship alive?",
+    "scene": "For a year you have initiated every call.",
+    "views": [
+      {
+        "thinker": "epicurus",
+        "text": "Friendship is a source of security and joy. What part of these calls still sustains you?"
+      },
+      {
+        "thinker": "socrates",
+        "text": "Test your definition of reciprocity. Does initiating equally matter if support flows both ways?"
+      }
+    ],
+    "prompt": "What would a fair request sound like?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "borrow",
+    "title": "Can I say no when a friend wants my things?",
+    "scene": "A friend repeatedly returns borrowed equipment late and asks again.",
+    "views": [
+      {
+        "thinker": "marcus-aurelius",
+        "text": "Assume another delay is possible and plan a response that leaves room for future cooperation."
+      },
+      {
+        "thinker": "hobbes",
+        "text": "Promises carry more weight with an agreed way to handle breaches. What assurance would make lending workable?"
+      }
+    ],
+    "prompt": "Would a clear return agreement change your answer?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "wedding",
+    "title": "Do I attend a wedding I cannot comfortably afford?",
+    "scene": "Travel and gifts would consume most of your spare money for months.",
+    "views": [
+      {
+        "thinker": "epicurus",
+        "text": "Separate the pleasure of being present from the fear of being judged for a modest gift."
+      },
+      {
+        "thinker": "confucius",
+        "text": "What is the ceremony meant to communicate? Find a gesture that conveys respect within your means."
+      }
+    ],
+    "prompt": "Which part of the celebration matters most to your friend?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "debate",
+    "title": "Do I challenge a relative at dinner?",
+    "scene": "An uncle repeats a dismissive stereotype while a younger cousin listens.",
+    "views": [
+      {
+        "thinker": "arendt",
+        "text": "Public disagreement can open a space for others who thought they were alone."
+      },
+      {
+        "thinker": "patanjali",
+        "text": "Consider non-harming in the words you choose and in the cost of letting the remark pass."
+      }
+    ],
+    "prompt": "Which short response protects the person affected?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "forgive",
+    "title": "Must forgiveness mean reconnecting?",
+    "scene": "An old friend apologises after repeatedly sharing private messages.",
+    "views": [
+      {
+        "thinker": "spinoza",
+        "text": "Understanding the causes of their behaviour might ease resentment without changing the evidence about trust."
+      },
+      {
+        "thinker": "hume",
+        "text": "A new promise is one observation among many. What repeated behaviour would warrant a new expectation?"
+      }
+    ],
+    "prompt": "What degree of contact feels justified now?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "roommate",
+    "title": "Who should do the invisible chores?",
+    "scene": "You split the cleaning, but only you notice when supplies run out.",
+    "views": [
+      {
+        "thinker": "beauvoir",
+        "text": "Tracking every shortage occupies attention that the other person can spend freely."
+      },
+      {
+        "thinker": "rawls",
+        "text": "Design the rota before you know who will remember the next purchase."
+      }
+    ],
+    "prompt": "How could you share responsibility for noticing?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "tradition",
+    "title": "Can I skip a family ritual I no longer believe in?",
+    "scene": "A grandparent asks you to lead a ceremony that means a great deal to them.",
+    "views": [
+      {
+        "thinker": "ramanuja",
+        "text": "From a devotional perspective, participation can express a relationship of service. Which part could you offer sincerely?"
+      },
+      {
+        "thinker": "sartre",
+        "text": "Playing an assigned role can obscure your freedom to decline. Which gesture would genuinely be yours?"
+      }
+    ],
+    "prompt": "Where is your line between respect and pretence?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "reunion",
+    "title": "Should I reconnect after years of silence?",
+    "scene": "You find an old address while moving and remember how abruptly the friendship ended.",
+    "views": [
+      {
+        "thinker": "buddha",
+        "text": "Notice the wish to recover an earlier version of yourself. What remains when you let the memory change?"
+      },
+      {
+        "thinker": "kierkegaard",
+        "text": "A renewed friendship would be a present commitment. Are you prepared to continue after the first message?"
+      }
+    ],
+    "prompt": "What would a low-pressure greeting say?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "praise",
+    "title": "How should I praise a child who keeps winning?",
+    "scene": "Your niece asks whether you will still be proud if she loses.",
+    "views": [
+      {
+        "thinker": "mencius",
+        "text": "Name a generous impulse you saw during the game and how she could nurture it."
+      },
+      {
+        "thinker": "xunzi",
+        "text": "Specific routines teach what a family values. What do you celebrate after a loss?"
+      }
+    ],
+    "prompt": "What will you say after the next match?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "gossip",
+    "title": "Should I warn a friend about a rumour?",
+    "scene": "You heard an unverified claim that could embarrass someone close to you.",
+    "views": [
+      {
+        "thinker": "dharmakiirti",
+        "text": "Trace the claim back to observation. How many links in the chain are guesses?"
+      },
+      {
+        "thinker": "bentham",
+        "text": "Weigh the chance a warning helps against the harm of spreading a story further."
+      }
+    ],
+    "prompt": "What can you verify without repeating the rumour?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "boundary",
+    "title": "Can I leave the family group chat?",
+    "scene": "Hundreds of messages arrive daily, but important updates appear there too.",
+    "views": [
+      {
+        "thinker": "patanjali",
+        "text": "Experiment with checking at set times so attention has a chance to settle."
+      },
+      {
+        "thinker": "confucius",
+        "text": "If checking in is a form of family care, decide how to preserve that gesture elsewhere."
+      }
+    ],
+    "prompt": "Which channel could carry urgent news?",
+    "topic": "Relationships"
+  },
+  {
+    "slug": "scholarship",
+    "title": "Should marks alone decide a scholarship?",
+    "scene": "A student with excellent tutoring narrowly outscores a student who worked evenings.",
+    "views": [
+      {
+        "thinker": "rawls",
+        "text": "Choose criteria before knowing which family you will be born into. What inequalities in preparation matter?"
+      },
+      {
+        "thinker": "ambedkar",
+        "text": "Trace who was steered away from advanced classes before the examination was even offered."
+      }
+    ],
+    "prompt": "What evidence of opportunity would you include?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "queue",
+    "title": "May a friend save my place in line?",
+    "scene": "You return with four friends just before tickets go on sale.",
+    "views": [
+      {
+        "thinker": "kant",
+        "text": "Could queues still distribute places if everyone could add four arrivals near the front?"
+      },
+      {
+        "thinker": "bentham",
+        "text": "Count the extra waiting imposed on each person behind you, including anyone who will miss out."
+      }
+    ],
+    "prompt": "What exception would you extend to a stranger?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "referral",
+    "title": "Should I recommend my cousin for a vacancy?",
+    "scene": "You know a capable relative and several strangers who have never had a referral.",
+    "views": [
+      {
+        "thinker": "confucius",
+        "text": "Family obligations give you a reason to help your cousin prepare honestly."
+      },
+      {
+        "thinker": "mozi",
+        "text": "Evaluate the quality of each application as if every candidate belonged to a family you cared about."
+      }
+    ],
+    "prompt": "Where should your involvement stop?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "vote",
+    "title": "Can our majority decide for everyone?",
+    "scene": "A club votes to move meetings to a venue inaccessible to two members.",
+    "views": [
+      {
+        "thinker": "mill",
+        "text": "Losing access is a concrete harm. Identify the limits of majority preference before counting votes."
+      },
+      {
+        "thinker": "arendt",
+        "text": "Those excluded will lose the opportunity to shape the next decision. How can they participate now?"
+      }
+    ],
+    "prompt": "What alternative would preserve a voice for everyone?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "fees",
+    "title": "Should everyone pay the same club fee?",
+    "scene": "A flat contribution is easy to collect but several students quietly stop attending.",
+    "views": [
+      {
+        "thinker": "rawls",
+        "text": "Would you choose equal dues or sliding contributions without knowing your own resources?"
+      },
+      {
+        "thinker": "hobbes",
+        "text": "A scheme also needs confidence that others will contribute. How can it work without intrusive checks?"
+      }
+    ],
+    "prompt": "What rule would be fair and sustainable?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "donate",
+    "title": "Should I give locally or where need is greater?",
+    "scene": "Your neighbourhood library and a distant school both request the same amount.",
+    "views": [
+      {
+        "thinker": "mencius",
+        "text": "A familiar need can awaken concern you could learn to extend further."
+      },
+      {
+        "thinker": "bentham",
+        "text": "Compare what each donation actually makes possible and how certain the benefits are."
+      }
+    ],
+    "prompt": "What information would change your choice?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "boycott",
+    "title": "Do I join a boycott with tactics I dislike?",
+    "scene": "The cause matters to you but organisers publish names of people who disagree.",
+    "views": [
+      {
+        "thinker": "gandhi",
+        "text": "A movement using humiliation may reproduce it when it succeeds. Which methods embody your aim?"
+      },
+      {
+        "thinker": "arendt",
+        "text": "Acting in public with others can change the movement itself. Could an alternative proposal gain allies?"
+      }
+    ],
+    "prompt": "What tactic would you personally defend?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "language",
+    "title": "Which language should a meeting use?",
+    "scene": "The most fluent speakers dominate while others take notes in silence.",
+    "views": [
+      {
+        "thinker": "frederick-douglass",
+        "text": "Consider who controls access to the knowledge needed to challenge decisions."
+      },
+      {
+        "thinker": "bentham",
+        "text": "Compare the time cost of translation with the mistakes and missed contributions of a faster meeting."
+      }
+    ],
+    "prompt": "What would you translate first?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "gatekeeping",
+    "title": "Should newcomers have to pass the test I passed?",
+    "scene": "A demanding initiation has little connection to actual membership duties.",
+    "views": [
+      {
+        "thinker": "xunzi",
+        "text": "Which dispositions does this ritual teach through repetition? Look for evidence in how seniors behave."
+      },
+      {
+        "thinker": "nietzsche",
+        "text": "Examine the pleasure of making someone earn the status you suffered for."
+      }
+    ],
+    "prompt": "What would you preserve if nobody knew your own history?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "public",
+    "title": "Should I post a recording of a disagreement?",
+    "scene": "A clip supports your complaint but includes bystanders who had no part in it.",
+    "views": [
+      {
+        "thinker": "locke",
+        "text": "People who entered a room did not necessarily authorise public distribution of their faces."
+      },
+      {
+        "thinker": "gandhi",
+        "text": "If your purpose is accountability, ask whether the method also respects those outside the dispute."
+      }
+    ],
+    "prompt": "Could a narrower disclosure achieve the same goal?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "uniform",
+    "title": "Is a dress code equally demanding for everyone?",
+    "scene": "A school calls its new uniform neutral, but some families must replace every item.",
+    "views": [
+      {
+        "thinker": "rawls",
+        "text": "Assess burdens from the position of a family with the least room to absorb the change."
+      },
+      {
+        "thinker": "du-bois",
+        "text": "Ask who must already manage a prejudiced gaze. Du Bois’s account of racial scrutiny invites attention to unequal visibility."
+      }
+    ],
+    "prompt": "Whose testimony is missing from the policy discussion?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "room",
+    "title": "Who gets the quiet room?",
+    "scene": "Three housemates want to use the only silent space during exams.",
+    "views": [
+      {
+        "thinker": "hobbes",
+        "text": "An agreed schedule can remove the incentive to occupy the room first and never leave."
+      },
+      {
+        "thinker": "mozi",
+        "text": "Count every student’s need, including the quiet housemate who rarely makes a request."
+      }
+    ],
+    "prompt": "What is your tie-breaking rule?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "credit-list",
+    "title": "Whose name goes first on the paper?",
+    "scene": "One person designed the study. Another rescued it after a major error.",
+    "views": [
+      {
+        "thinker": "aristotle",
+        "text": "Choose the kind of contribution relevant to the honour being distributed."
+      },
+      {
+        "thinker": "adam-smith",
+        "text": "Imagine explaining the order to an informed observer who likes both researchers equally."
+      }
+    ],
+    "prompt": "What contribution statement would you publish?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "scholar",
+    "title": "Should learning materials be open to everyone?",
+    "scene": "A student group created revision notes and wants to restrict them to paying members.",
+    "views": [
+      {
+        "thinker": "frederick-douglass",
+        "text": "Control of reading material can determine who gains the tools to question authority."
+      },
+      {
+        "thinker": "marx",
+        "text": "Consider who did the work and whether the people distributing it have consulted them."
+      }
+    ],
+    "prompt": "What arrangement respects both access and labour?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "exception",
+    "title": "Should I waive a deadline for one applicant?",
+    "scene": "A network outage prevented a submission and the written policy has no exceptions.",
+    "views": [
+      {
+        "thinker": "aristotle",
+        "text": "Equity corrects a general rule when an unusual case defeats its purpose."
+      },
+      {
+        "thinker": "kant",
+        "text": "Describe an exception that could apply consistently to anyone with the same evidence."
+      }
+    ],
+    "prompt": "How would you announce that exception to everyone?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "anonymous",
+    "title": "Should feedback be anonymous?",
+    "scene": "Junior staff fear retaliation while supervisors say anonymous comments are hard to investigate.",
+    "views": [
+      {
+        "thinker": "ambedkar",
+        "text": "Rank can decide whose testimony is safe to give. Which safeguards would reduce that dependence?"
+      },
+      {
+        "thinker": "jayarasi",
+        "text": "Examine how a named report is judged reliable in the first place. Does a signature settle its accuracy?"
+      }
+    ],
+    "prompt": "What verification can coexist with confidentiality?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "library",
+    "title": "Should we remove an unpopular book?",
+    "scene": "Some readers find a text offensive and others want to study its influence.",
+    "views": [
+      {
+        "thinker": "mill",
+        "text": "Even a mistaken view can sharpen judgment through criticism. Name the specific harm alleged."
+      },
+      {
+        "thinker": "du-bois",
+        "text": "Ask who routinely encounters a degrading image of themselves in the reading room and who gets to frame its history."
+      }
+    ],
+    "prompt": "How would you present the book to a new reader?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "campaign",
+    "title": "Must I support every demand of my group?",
+    "scene": "You support the main reform but object to one proposal that hurts outsiders.",
+    "views": [
+      {
+        "thinker": "tagore",
+        "text": "A collective identity can become narrower than the human relationships it should sustain."
+      },
+      {
+        "thinker": "arendt",
+        "text": "Disagreement among participants can generate a new course of action. Who else might speak if you do?"
+      }
+    ],
+    "prompt": "What amendment would keep you involved?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "chores",
+    "title": "Should volunteers receive public rewards?",
+    "scene": "A community kitchen wants a leaderboard to attract more helpers.",
+    "views": [
+      {
+        "thinker": "vivekananda",
+        "text": "Ask what volunteers learn to desire when each act becomes a public score."
+      },
+      {
+        "thinker": "bentham",
+        "text": "Compare changes in meals served, retention and the willingness to do invisible work."
+      }
+    ],
+    "prompt": "What would you measure beyond signups?",
+    "topic": "Fairness"
+  },
+  {
+    "slug": "labels",
+    "title": "Am I still an artist if I stop exhibiting?",
+    "scene": "A year of private drawing has produced no public work.",
+    "views": [
+      {
+        "thinker": "sartre",
+        "text": "A public role cannot settle what you are free to create next."
+      },
+      {
+        "thinker": "zhuangzi",
+        "text": "Attend to what your hands can now do and how you respond to unfamiliar material."
+      }
+    ],
+    "prompt": "What evidence of growth can you see without an audience?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "accent",
+    "title": "Should I change my accent at work?",
+    "scene": "People understand you but colleagues keep praising a more prestigious accent.",
+    "views": [
+      {
+        "thinker": "du-bois",
+        "text": "In a different context from Du Bois’s account of race, ask what it costs to anticipate a hostile listener all day."
+      },
+      {
+        "thinker": "sartre",
+        "text": "Experimenting with speech can be a choice. Which demands are you treating as inevitable?"
+      }
+    ],
+    "prompt": "What would you choose with a respectful audience?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "belief",
+    "title": "Can I keep a belief I inherited?",
+    "scene": "You repeat a family teaching yet struggle to explain why you accept it.",
+    "views": [
+      {
+        "thinker": "kumaarila",
+        "text": "What reason have you encountered to doubt testimony you ordinarily trust?"
+      },
+      {
+        "thinker": "descartes",
+        "text": "Temporarily withdraw assent. Which part could you establish without relying on that authority?"
+      }
+    ],
+    "prompt": "What question would you put to the person who taught you?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "success",
+    "title": "Whose idea of success am I pursuing?",
+    "scene": "A prestigious offer excites your relatives more than it excites you.",
+    "views": [
+      {
+        "thinker": "rousseau",
+        "text": "Imagine the job carried no recognisable title. How much of its attraction remains?"
+      },
+      {
+        "thinker": "vivekananda",
+        "text": "Look at the activity itself. What service would you still value without applause?"
+      }
+    ],
+    "prompt": "Which part of the job would sustain you on a quiet day?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "memory",
+    "title": "Can I trust my memory of an argument?",
+    "scene": "You and a friend remember opposite versions of a conversation.",
+    "views": [
+      {
+        "thinker": "vasubandhu",
+        "text": "The vividness of an experience alone cannot settle what happened outside it."
+      },
+      {
+        "thinker": "dharmakiirti",
+        "text": "Identify independent traces such as the message you both acted on afterward."
+      }
+    ],
+    "prompt": "What fact could you agree on without deciding who remembers better?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "past",
+    "title": "Must I defend an opinion I used to hold?",
+    "scene": "An old article circulates after you have changed your mind.",
+    "views": [
+      {
+        "thinker": "buddha",
+        "text": "Notice the pressure to defend an unchanging self across years of learning."
+      },
+      {
+        "thinker": "kant",
+        "text": "Consider what readers are entitled to know if they still rely on your public statement."
+      }
+    ],
+    "prompt": "What correction could acknowledge both change and responsibility?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "beauty",
+    "title": "Why do I return to a sad film?",
+    "scene": "You replay a scene that leaves you in tears and somehow refreshed.",
+    "views": [
+      {
+        "thinker": "abhinavagupta",
+        "text": "Examine how music and performance make sorrow available to experience at a distance."
+      },
+      {
+        "thinker": "spinoza",
+        "text": "Trace which personal associations the scene awakens and whether understanding them changes the feeling."
+      }
+    ],
+    "prompt": "When does sadness become something you can enjoy?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "faith",
+    "title": "Can doubt belong inside devotion?",
+    "scene": "You value prayer but have questions you hesitate to raise in your community.",
+    "views": [
+      {
+        "thinker": "ramanuja",
+        "text": "Consider whether inquiry can deepen a devotional relationship by clarifying its object."
+      },
+      {
+        "thinker": "jayarasi",
+        "text": "Ask what establishes the authority of the answer you expect to receive."
+      }
+    ],
+    "prompt": "What would make a conversation about doubt honest?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "community",
+    "title": "Can I belong without agreeing?",
+    "scene": "Your reading circle expects everyone to reach the same conclusion.",
+    "views": [
+      {
+        "thinker": "madhva",
+        "text": "Use real difference as an analogy. A relationship can persist between people who remain distinct."
+      },
+      {
+        "thinker": "tagore",
+        "text": "Ask which larger purpose lets individual voices contribute without disappearing."
+      }
+    ],
+    "prompt": "Which disagreement should the group learn to welcome?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "alone",
+    "title": "Who am I when nobody is watching?",
+    "scene": "A day alone feels strangely empty without messages or plans.",
+    "views": [
+      {
+        "thinker": "shankara",
+        "text": "Attend to the awareness in which the emptiness appears. Can you observe it like another object?"
+      },
+      {
+        "thinker": "buddha",
+        "text": "Look for separate feelings, sensations and expectations within the experience of emptiness."
+      }
+    ],
+    "prompt": "Where do the two accounts lead you in different directions?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "regret",
+    "title": "Did one missed opportunity ruin my life?",
+    "scene": "You imagine a perfect future in the city you decided against.",
+    "views": [
+      {
+        "thinker": "hume",
+        "text": "Which observations support your prediction about a life you never lived?"
+      },
+      {
+        "thinker": "kierkegaard",
+        "text": "Consider the commitment you can still renew or revise in the place you chose."
+      }
+    ],
+    "prompt": "What part of the imagined life could you try here?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "talent",
+    "title": "Am I simply bad at mathematics?",
+    "scene": "An old teacher’s judgment still determines which courses you avoid.",
+    "views": [
+      {
+        "thinker": "nagarjuna",
+        "text": "List the conditions under which you struggled, including pace and access to help."
+      },
+      {
+        "thinker": "xunzi",
+        "text": "Which structured sequence of exercises and feedback might build a missing skill?"
+      }
+    ],
+    "prompt": "What short test could challenge the label?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "identity-online",
+    "title": "Do I owe followers a consistent personality?",
+    "scene": "Your audience expects jokes, even when you want to write seriously.",
+    "views": [
+      {
+        "thinker": "sartre",
+        "text": "A public persona can become an excuse for refusing your own possibilities."
+      },
+      {
+        "thinker": "adam-smith",
+        "text": "An informed spectator might recognise expectations created by earlier promises. What did you actually promise?"
+      }
+    ],
+    "prompt": "How could you introduce a different voice?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "choice",
+    "title": "Do I need one permanent purpose?",
+    "scene": "Your interests change every few years and friends say you lack direction.",
+    "views": [
+      {
+        "thinker": "kierkegaard",
+        "text": "A long commitment reveals possibilities hidden from someone who only samples beginnings."
+      },
+      {
+        "thinker": "camus",
+        "text": "A worthwhile activity need not come with a final answer to the meaning of life."
+      }
+    ],
+    "prompt": "What could you commit to for one season?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "home-language",
+    "title": "Am I losing my roots if I forget a language?",
+    "scene": "You understand family stories but answer in another language.",
+    "views": [
+      {
+        "thinker": "tagore",
+        "text": "Try connecting through a song or story that carries a shared world beyond vocabulary."
+      },
+      {
+        "thinker": "nagarjuna",
+        "text": "Belonging depends on many practices. Which have disappeared and which remain?"
+      }
+    ],
+    "prompt": "Which phrase would you like to learn from someone older?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "taste",
+    "title": "Do I really like what critics admire?",
+    "scene": "You feel embarrassed to admit a celebrated performance left you cold.",
+    "views": [
+      {
+        "thinker": "abhinavagupta",
+        "text": "Consider whether familiarity with the art form might change which emotions you can savour."
+      },
+      {
+        "thinker": "rousseau",
+        "text": "Imagine the critic’s name had been hidden. Would your judgment feel less embarrassing?"
+      }
+    ],
+    "prompt": "What would you revisit before deciding?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "strength",
+    "title": "Does asking for help make me less independent?",
+    "scene": "You struggle alone with a move because accepting help feels like failure.",
+    "views": [
+      {
+        "thinker": "madhva",
+        "text": "Dependence and distinctness coexist in Madhva’s theology. By analogy, which choices remain yours when someone helps?"
+      },
+      {
+        "thinker": "beauvoir",
+        "text": "Consider whether mutual help expands the real options available to both people."
+      }
+    ],
+    "prompt": "What specific request would preserve your agency?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "new-city",
+    "title": "Should I reinvent myself in a new city?",
+    "scene": "Nobody at your new college knows the shy person you were at school.",
+    "views": [
+      {
+        "thinker": "buddha",
+        "text": "A familiar pattern can change as its conditions change. Notice when shyness appears and fades."
+      },
+      {
+        "thinker": "aristotle",
+        "text": "Choose one social action to repeat until it becomes easier to perform well."
+      }
+    ],
+    "prompt": "What small introduction would you attempt tomorrow?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "meaning",
+    "title": "Can a small life be a meaningful one?",
+    "scene": "An alumni newsletter makes your ordinary routine seem insignificant.",
+    "views": [
+      {
+        "thinker": "epicurus",
+        "text": "Look for stable pleasures, friendship and freedom from distress already present in the routine."
+      },
+      {
+        "thinker": "arendt",
+        "text": "Consider whether joining a shared public project could add a dimension you currently miss."
+      }
+    ],
+    "prompt": "Which part of the routine would you defend?",
+    "topic": "Identity"
+  },
+  {
+    "slug": "notifications",
+    "title": "Should I turn off all notifications?",
+    "scene": "Interruptions break your concentration but a teammate sometimes needs a quick reply.",
+    "views": [
+      {
+        "thinker": "patanjali",
+        "text": "Try protecting one object of attention for a deliberately short interval."
+      },
+      {
+        "thinker": "marcus-aurelius",
+        "text": "Decide what responsiveness your shared task reasonably requires before going offline."
+      }
+    ],
+    "prompt": "Which messages genuinely need an immediate reply?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "reading",
+    "title": "Why do I keep buying books I never finish?",
+    "scene": "Your shelf grows with every new reading list.",
+    "views": [
+      {
+        "thinker": "epicurus",
+        "text": "Separate the enjoyment of reading from the recurring desire to own another possibility."
+      },
+      {
+        "thinker": "james",
+        "text": "Ask what the next purchase would change in this evening’s actual reading."
+      }
+    ],
+    "prompt": "Which book would you open for ten minutes now?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "planning",
+    "title": "When does planning become avoidance?",
+    "scene": "You have rewritten the schedule six times without starting the assignment.",
+    "views": [
+      {
+        "thinker": "epictetus",
+        "text": "Name the first act within your control even if the outcome remains uncertain."
+      },
+      {
+        "thinker": "kierkegaard",
+        "text": "Keeping several perfect plans alive can shield you from committing to an imperfect one."
+      }
+    ],
+    "prompt": "What will you produce before revising the schedule?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "silence",
+    "title": "Do I need to fill every silence?",
+    "scene": "You reach for audio the moment you leave the house.",
+    "views": [
+      {
+        "thinker": "shankara",
+        "text": "Listen to the transition between a sound and its absence. What is aware of both?"
+      },
+      {
+        "thinker": "patanjali",
+        "text": "Watch the impulse to seek stimulation before deciding whether to follow it."
+      }
+    ],
+    "prompt": "What did you notice during one quiet minute?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "news",
+    "title": "How much news should I follow?",
+    "scene": "You refresh the same story while postponing a meeting where you could help.",
+    "views": [
+      {
+        "thinker": "arendt",
+        "text": "Information may prepare you for shared action. What contribution does the meeting need?"
+      },
+      {
+        "thinker": "epictetus",
+        "text": "Distinguish the events you cannot direct from the judgment and choices available to you."
+      }
+    ],
+    "prompt": "What update would actually change your next action?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "practice",
+    "title": "Should I start again after breaking a streak?",
+    "scene": "A missed day makes three months of practice feel wasted.",
+    "views": [
+      {
+        "thinker": "patanjali",
+        "text": "A return after interruption is itself part of sustained practice."
+      },
+      {
+        "thinker": "nagarjuna",
+        "text": "The streak depends on a counting rule. What capacity remains when the number resets?"
+      }
+    ],
+    "prompt": "What would you resume without a counter?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "music",
+    "title": "Should I practise slowly or play the whole song?",
+    "scene": "You rush through a familiar piece and stumble in the same place.",
+    "views": [
+      {
+        "thinker": "zhuangzi",
+        "text": "Slow down where the material resists and notice what the fingers usually skip."
+      },
+      {
+        "thinker": "xunzi",
+        "text": "A teacher can prescribe a sequence that turns a difficult movement into a reliable habit."
+      }
+    ],
+    "prompt": "What would you repeat differently today?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "speed",
+    "title": "Is reading faster helping me learn?",
+    "scene": "Your app reports twice as many pages but you recall less.",
+    "views": [
+      {
+        "thinker": "socrates",
+        "text": "Try defining the author’s central term and defending it against one counterexample."
+      },
+      {
+        "thinker": "james",
+        "text": "Test what the reading lets you do differently after a day."
+      }
+    ],
+    "prompt": "Which measure of learning would you keep?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "facts",
+    "title": "Should I share a surprising headline?",
+    "scene": "A dramatic graph confirms your suspicion but the original study is missing.",
+    "views": [
+      {
+        "thinker": "dharmakiirti",
+        "text": "Identify what was measured and which causal claim the headline adds."
+      },
+      {
+        "thinker": "hume",
+        "text": "A few memorable cases can train expectation. Look for a case that breaks the pattern."
+      }
+    ],
+    "prompt": "Which source would you check before sharing?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "routine",
+    "title": "Do I need a stricter morning routine?",
+    "scene": "One late start regularly derails your entire plan.",
+    "views": [
+      {
+        "thinker": "xunzi",
+        "text": "A repeated sequence can reduce negotiation with yourself. Make the first step easy to learn."
+      },
+      {
+        "thinker": "laozi",
+        "text": "Remove one unnecessary instruction and see whether the rest happens with less effort."
+      }
+    ],
+    "prompt": "Which rule could you drop for three days?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "tidy",
+    "title": "Should I clear my desk before starting?",
+    "scene": "Tidying feels productive enough to occupy the whole afternoon.",
+    "views": [
+      {
+        "thinker": "nagarjuna",
+        "text": "Which features of the space actually condition your ability to focus?"
+      },
+      {
+        "thinker": "james",
+        "text": "Try working for ten minutes on each side of the cleanup and compare the results."
+      }
+    ],
+    "prompt": "What is the smallest useful change to the desk?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "boredom",
+    "title": "Can I learn from a boring task?",
+    "scene": "Your assignment involves checking hundreds of nearly identical records.",
+    "views": [
+      {
+        "thinker": "camus",
+        "text": "Notice the experience of returning to the same action without pretending it has a grand purpose."
+      },
+      {
+        "thinker": "zhuangzi",
+        "text": "Look for small differences an experienced checker would learn to recognise."
+      }
+    ],
+    "prompt": "Which detail did repetition help you see?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "pause",
+    "title": "Should I respond to criticism immediately?",
+    "scene": "A harsh review is sitting open on your screen.",
+    "views": [
+      {
+        "thinker": "spinoza",
+        "text": "Trace how fatigue and surprise are shaping the emotion before composing an answer."
+      },
+      {
+        "thinker": "plato",
+        "text": "Ask whether anger is defending a considered judgment or taking charge of it."
+      }
+    ],
+    "prompt": "Which sentence still feels necessary an hour later?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "priorities",
+    "title": "What should I do when everything feels urgent?",
+    "scene": "Three people ask for help before lunch and you have a deadline of your own.",
+    "views": [
+      {
+        "thinker": "bentham",
+        "text": "Compare the severity and duration of the delay each person would face."
+      },
+      {
+        "thinker": "confucius",
+        "text": "Consider what each person could reasonably expect from the relationship you share."
+      }
+    ],
+    "prompt": "Which obligation would you renegotiate first?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "course",
+    "title": "Should I finish a course I no longer enjoy?",
+    "scene": "You paid for twelve modules and lost interest after four.",
+    "views": [
+      {
+        "thinker": "epicurus",
+        "text": "Ask whether the remaining difficulty buys a lasting benefit worth the discomfort."
+      },
+      {
+        "thinker": "nietzsche",
+        "text": "Examine the origin of the rule that good people always finish what they start."
+      }
+    ],
+    "prompt": "What can the remaining lessons actually give you?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "perfection",
+    "title": "How do I know when a draft is ready?",
+    "scene": "You keep swapping adjectives instead of sending a proposal.",
+    "views": [
+      {
+        "thinker": "aristotle",
+        "text": "Judge the draft against the purpose and audience of this particular act of communication."
+      },
+      {
+        "thinker": "epictetus",
+        "text": "Separate the care you can take from the reaction you cannot guarantee."
+      }
+    ],
+    "prompt": "Which remaining edit could change the reader’s decision?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "retreat",
+    "title": "Do I need to travel to find quiet?",
+    "scene": "You imagine a retreat will fix a restless routine.",
+    "views": [
+      {
+        "thinker": "patanjali",
+        "text": "Try the same short practice in a familiar place before changing settings."
+      },
+      {
+        "thinker": "shantarakshita",
+        "text": "A change in surroundings can help at a practical level even while the deeper explanation remains open."
+      }
+    ],
+    "prompt": "What can you test at home this week?",
+    "topic": "Attention"
+  },
+  {
+    "slug": "multitask",
+    "title": "Can I listen while answering messages?",
+    "scene": "A friend stops mid-story and asks if you heard the last part.",
+    "views": [
+      {
+        "thinker": "confucius",
+        "text": "Putting down the phone can give respect a visible form."
+      },
+      {
+        "thinker": "mencius",
+        "text": "Notice the friend’s discomfort as a starting point for care. What response would meet it now?"
+      }
+    ],
+    "prompt": "How could you repair this moment of inattention?",
+    "topic": "Attention"
+  }
+]

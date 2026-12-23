@@ -1,41 +1,64 @@
-"use client";
+import { thinkers, lessons, profile, lesson } from "@/data/wisdom";
+import { Valley, Portrait } from "./art";
+import { Icon } from "./guide";
+import { paths, syllabus } from "@/data/curriculum";
+import { Start } from "./learn/course";
+import { StoryCards } from "./lab/cards";
+import "./home.css";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { questions, stats, type Question } from "@/data/indic-mind-starter";
-import { saveReflection } from "@/lib/reflection";
+import {turns} from "@/lib/dilemma";
+import { DailyInvite } from "./dilemma/invite";
 
-import dynamic from "next/dynamic";
-import { retrieveQuestions } from "@/lib/council";
-
-const CouncilSession = dynamic(() => import("./council/session"));
-
-function QuestionCard({ item, onSelect }: { item: Question; onSelect: (item: Question) => void }) {
-  return <button className="question-card" onClick={() => onSelect(item)}><span className="card-kicker">{item.tags.join("  ·  ")}</span><span className="card-question">{item.question}</span><span className="card-note">{item.note}</span><span className="card-arrow" aria-hidden="true">↗</span></button>;
-}
-
-export default function Home() {
-  const [query, setQuery] = useState("");
-  const [personalQuestion, setPersonalQuestion] = useState("");
-  const [selected, setSelected] = useState<Question | null>(null);
-  const [saved, setSaved] = useState(false);
-  const [reflectionOpen, setReflectionOpen] = useState(false);
-  const [reflectionText, setReflectionText] = useState("");
-  const [reflectionStatus, setReflectionStatus] = useState("");
-  const questionDialog = useRef<HTMLDialogElement>(null);
-  const reflectionDialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => { if (selected && !questionDialog.current?.open) questionDialog.current?.showModal(); }, [selected]);
-  useEffect(() => { if (reflectionOpen && !reflectionDialog.current?.open) reflectionDialog.current?.showModal(); }, [reflectionOpen]);
-  const filtered = useMemo(() => retrieveQuestions(query), [query]);
-
-  return <main>
-    <nav className="nav shell"><a className="wordmark" href="#top" aria-label="Indic Mind home"><span>i</span> indic mind</a><div className="nav-links"><a href="#explore">Explore</a><a href="/council">Council</a><a href="/arena">Arena</a><a href="/library">Library</a><a href="#method">Method</a><a href="#reflect">Reflect</a></div><button className="quiet-button" onClick={() => document.getElementById("explore")?.scrollIntoView({ behavior: "smooth" })}>Enter the library <span>→</span></button></nav>
-    <section className="hero shell" id="top"><div className="hero-copy"><p className="eyebrow"><span className="eyebrow-mark">◌</span> A library for living questions</p><h1>Think with<br /><em>many minds.</em></h1><p className="hero-lede">Bring a decision from your own life. Compare Indian philosophical texts, choose a next step, and come back to see what changed.</p><div className="hero-actions"><a className="primary-button" href="/council/">Bring your own question <span>↗</span></a><a className="text-link" href="/decisions/which-feature-to-build/">Think through a product decision <span>↗</span></a></div></div><div className="hero-diagram" aria-label="An abstract diagram showing questions connecting perspectives" role="img"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" /><div className="diagram-node node-center">question</div><div className="diagram-node node-top">attention</div><div className="diagram-node node-right">action</div><div className="diagram-node node-bottom">self</div><div className="diagram-node node-left">freedom</div><div className="diagram-caption">Ideas become clearer<br />when they meet.</div></div></section>
-    <section className="signal-strip"><div className="shell stats">{stats.map(([number, label]) => <div className="stat" key={label}><strong>{number}</strong><span>{label}</span></div>)}</div></section>
-    <section className="explore-section shell" id="explore"><div className="section-heading"><div><p className="eyebrow">The question ledger</p><h2>Begin anywhere.<br /><em>Stay curious.</em></h2></div><p className="section-intro">No single answer stands in for a tradition. Start with a question, then compare how different thinkers frame the problem, what supports their view and where it reaches its limits.</p></div><form className="home-question-form" onSubmit={e => { e.preventDefault(); setPersonalQuestion(query.trim()); }}><div className="search-row"><label htmlFor="question-search">Find a topic or ask your own question</label><input id="question-search" value={query} onChange={(event) => { setQuery(event.target.value); setPersonalQuestion(""); }} maxLength={2000} placeholder="Try “purpose”, “fear”, or “identity”" /></div><button className="secondary-button" disabled={!query.trim()}>Find readings ↗</button></form>{personalQuestion && <CouncilSession key={personalQuestion} question={personalQuestion} />}<div className="question-grid">{filtered.map((item) => <QuestionCard item={item} key={item.id} onSelect={setSelected} />)}</div>{filtered.length === 0 && !personalQuestion && <p className="empty-state">Choose “Find readings” to explore this wording in the full passage collection.</p>}</section>
-    <section className="method-section" id="method"><div className="shell method-grid"><div><p className="eyebrow">A different kind of intelligence</p><h2>Useful before<br /><em>it is clever.</em></h2></div><div className="method-copy"><p>Every perspective in this first pack is tied to a source record, separated from interpretation and labelled with its uncertainty. The site is designed to work without an AI key, an account or a server storing your questions.</p><div className="method-list"><div><span>01</span><p><strong>Read the evidence</strong><br />Trace an idea to the work and edition behind it.</p></div><div><span>02</span><p><strong>Compare the frame</strong><br />See where traditions agree, disagree or ask a different question.</p></div><div><span>03</span><p><strong>Return to yourself</strong><br />Use reflection as an invitation, never as a diagnosis.</p></div></div></div></div></section>
-    <section className="reflect-section shell" id="reflect"><div className="reflect-card"><div><p className="eyebrow">Private reflection</p><h2>Keep the question.<br /><em>Keep your privacy.</em></h2></div><div><p>Your notes stay in this browser only when you explicitly choose to save them. No account, analytics tracker or external AI provider is required.</p><button className="secondary-button" onClick={() => setReflectionOpen(true)}>{saved ? "Saved locally · write again" : "Try a private prompt"} <span>↗</span></button></div></div></section>
-    <footer className="footer shell"><a className="wordmark" href="#top"><span>i</span> indic mind</a><p>Built for human understanding. The starter pack is editorially incomplete by design.</p><div><a href="#method">Methodology</a><a href="/reflect/">My notebook</a></div></footer>
-    {selected && <dialog ref={questionDialog} className="question-dialog" onClose={() => setSelected(null)}><aside className="question-drawer"><button className="close-button" onClick={() => questionDialog.current?.close()} aria-label="Close">×</button><p className="eyebrow">Question ledger / {selected.tags[0]}</p><h2>{selected.question}</h2><p className="drawer-note">{selected.note}</p><div className="perspective-stack">{selected.perspectives.map((perspective) => <article className="perspective" key={perspective.tradition}><div className="perspective-top"><span>{perspective.tradition}</span><small>{perspective.thinker}</small></div><h3>{perspective.position}</h3><p>{perspective.evidence}</p><div className="evidence"><span>Evidence</span>{perspective.source}</div><p className="limitation"><strong>Limit:</strong> {perspective.limitation}</p></article>)}</div></aside></dialog>}
-    <dialog ref={reflectionDialog} className="reflection-dialog" onClose={() => { setReflectionOpen(false); setReflectionStatus(""); }}><div className="reflection-form"><button className="close-button" onClick={() => reflectionDialog.current?.close()} aria-label="Close">×</button><p className="eyebrow">Local reflection</p><h2>What is this question<br /><em>asking of you?</em></h2><p className="drawer-note">Your note stays in this browser only if you choose “Save locally”. Browser storage can be cleared or lost in private browsing.</p><textarea value={reflectionText} onChange={(event) => setReflectionText(event.target.value)} placeholder="Write a few honest lines…" aria-label="Private reflection" /><div className="reflection-actions"><button className="secondary-button" onClick={() => reflectionDialog.current?.close()}>Not now</button><button className="primary-button" onClick={async () => { await saveReflection(reflectionText); setSaved(true); setReflectionStatus("Saved in this browser"); }}>{reflectionStatus || "Save locally"} <span>↗</span></button></div></div></dialog>
-  </main>;
+export default function Home(){
+  return <main className="im">
+    <section className="im-hero school"><Valley/><div className="im-wrap">
+      <div className="im-label"><span/>Daily dilemma · Free · 2 min</div>
+      <h1>Discover how<br/><em>you think.</em></h1>
+      <DailyInvite titles={Object.fromEntries(Object.keys(turns).map(slug=>[slug,lessons.find(p=>p.slug===slug)!.title]))}/>
+    </div></section>
+    <section className="im-wrap discover" aria-label="More ways to play">
+      {[
+        ["challenge","How well do you know me?","Predict a friend’s choices in five dilemmas.","M18 31c-1-10 13-10 13-20a9 9 0 0 0-18 0M18 38v1M28 33h14m-7-7 7 7-7 7"],
+        ["profile","My patterns","See when you change your mind.","M5 9v29h34M11 29l9-11 8 6L40 8M31 8h9v9"],
+        ["stories","What happened next?","Follow real decisions for 30 or 90 days.","M12 6h26v32H12a5 5 0 0 1 0-10h26M7 33V11a5 5 0 0 1 5-5m4 9h13m-13 5h9"]
+      ].map(([path,title,copy,d])=><a key={path} href={"/"+path+"/"}>
+        <svg width="42" height="42" viewBox="0 0 46 46" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d}/></svg>
+        <div><h2>{title} <Icon name="arrow"/></h2><p>{copy}</p></div>
+      </a>)}
+    </section>
+    <section className="im-wrap courses" id="lab">
+      <div className="im-heading"><h2>What would you do?</h2><a href="/lab/#my-decision">Work through my own decision <Icon name="arrow"/></a></div>
+      <StoryCards/>
+    </section>
+    <section className="im-wrap courses" id="learning">
+      <div className="im-heading"><h2>Explore learning paths</h2><a href="/learn/">View all {syllabus.length} lessons <Icon name="arrow"/></a></div>
+      <div className="learning-list">{paths.map((path,i)=>
+        <a key={path.id} href={"/learn/#"+path.id}>
+          <span>0{i+1}</span><h3>{path.title}</h3><p>{path.description}</p><Icon name="arrow"/>
+        </a>
+      )}</div>
+      <Start items={syllabus}/>
+    </section>
+    <section id="philosophers" className="im-wrap im-gallery">
+      <div className="im-heading"><h2>Meet the philosophers</h2><a href="/philosophers/">All {thinkers.length} philosophers <Icon name="arrow"/></a></div>
+      <div className="im-grid">{thinkers.slice(0,4).map((p,i)=><a href={profile(i)} key={p.slug}>
+        <Portrait index={i}/>
+        <div><h3>{p.name}</h3><span>{p.school}</span><Icon name="arrow"/></div>
+      </a>)}</div>
+    </section>
+    <section id="readings" className="im-wrap im-week">
+      <div><div className="im-label">Read anytime</div><h2>One question,<br/>two perspectives.</h2><p>Explore 100 everyday dilemmas. Choose a path through work, relationships, identity, attention or fairness.</p>
+      <div className="im-actions"><a className="im-btn" href="/paths/">Find my path <Icon name="arrow"/></a><a href="/daily/">Today’s wisdom →</a></div></div>
+      <div>{lessons.slice(0,7).map((p,i)=><a key={p.slug} href={lesson(i)}>{p.title}<Icon name="arrow"/></a>)}</div>
+    </section>
+    <section className="im-wrap offer">
+      <div><div className="im-label">Free · Seven-day workbook</div>
+        <h2>Difficult conversations</h2>
+        <p>Practise what to say when someone takes credit for your work. Rehearse a request, set a boundary and follow up.</p>
+      </div>
+      <div>
+        <a className="im-btn" href="/workbook/">Open workbook <Icon name="arrow"/></a>
+      </div>
+    </section>
+  </main>
 }

@@ -1,0 +1,53 @@
+.round-wrap{width:min(92%,820px);margin:auto;padding:44px 0 80px;line-height:1.6;overflow-wrap:anywhere}
+.round-head{padding-bottom:24px}
+.round-head h1{font-size:clamp(42px,7vw,66px);margin:12px 0;color:var(--pine)}
+.round-wrap p{margin:10px 0 20px;font-size:18px;color:#39534e}
+.round-wrap a{color:var(--pine);font-weight:600}
+.round-wrap a:hover{text-decoration:underline;text-underline-offset:4px}
+.round-picker,.round-top,.round-actions,.round-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.round-picker{scroll-margin:20px;margin-bottom:14px}
+.round-picker label{display:flex;align-items:center;gap:12px;font-size:14px;min-width:0;max-width:100%;flex-wrap:wrap}
+.round-picker select{font:inherit;padding:9px 12px;border:1px solid #9eaca5;border-radius:8px;background:transparent;color:inherit;max-width:100%;min-width:0;text-overflow:ellipsis}
+.play,.recall,.round-history{padding:clamp(20px,4vw,42px);background:#fffefa;border:1px solid var(--rule);border-radius:20px;box-shadow:0 10px 35px #152d2208}
+.round-top,.round-wrap small,.choice-log,.source-link{font-size:14px;color:#526760}
+.round-steps{display:flex;gap:5px;margin:14px 0 28px}
+.round-steps span{height:4px;border-radius:2px;background:#edeae0;flex:1}
+.round-steps .filled{background:#b67731}
+.round-wrap h2{font-size:clamp(30px,4vw,42px);scroll-margin-top:20px;outline:none}
+.round-wrap h3,.voices article>a:first-child{font:normal 25px/1.2 var(--serif);letter-spacing:-.02em;margin:12px 0 4px}
+.round-options,.voices{display:grid;gap:12px}
+.round-options button{display:grid;grid-template-columns:32px 1fr 20px;gap:14px;align-items:center;background:transparent;text-align:left;padding:15px 18px;border:1px solid #b9c9bf;border-radius:13px;font:500 17px/1.4 'Segoe UI',Arial,sans-serif;color:var(--pine)}
+.round-options button span{border-radius:50%;background:#e8f0e8;text-align:center;font:18px/32px var(--serif)}
+.round-options button:hover,.round-options button:focus-visible{background:#edf4ee;border-color:var(--pine)}
+.round-options button:hover span{background:var(--pine);color:white}
+.round-wrap :is(button,a,select,summary):focus-visible{outline:3px solid #be742e;outline-offset:3px}
+.choice-log{display:flex;gap:16px;align-items:baseline;margin:18px 0}
+.choice-log b{font-size:16px;color:var(--pine)}
+.twist,.round-reflect,.recall{background:#faf0da;border-radius:12px;padding:20px 24px;margin:18px 0}
+.twist strong{color:#884913}
+.twist p,.round-reflect p{margin:6px 0}
+.voices{grid-template-columns:1fr 1fr;margin:18px 0}
+.voices article{padding:22px 18px;background:#ecf3eb;border-radius:12px}
+.voices p{font-size:16px}
+.round-actions{justify-content:start;margin:16px 0}
+.round-bottom:not(:empty){border-top:1px solid var(--rule);margin-top:24px;padding-top:15px}
+.tomorrow{margin:26px 0;padding:30px;border-radius:16px;background:var(--pine) url(/crossroads.svg) right 24px center / 145px auto no-repeat;color:var(--milk);padding-right:180px}
+.tomorrow .im-label,.tomorrow a{color:#f8cf8e}
+.tomorrow h2,.recall h2{font-size:30px;margin:12px 0}
+.round-history summary{cursor:pointer;font:24px var(--serif)}
+.round-history>div{border-top:1px solid var(--rule);padding:16px 0;margin-top:14px}
+.round-history p{font-size:16px;margin:4px 0}
+@media(max-width:620px){
+.round-wrap{padding-top:26px}
+.round-head{padding-bottom:4px}
+.round-head .im-label{letter-spacing:1.2px}
+.round-picker label{gap:4px}
+.round-picker select{width:100%}
+.round-wrap p{font-size:16px}
+.round-options button{padding:12px;gap:10px}
+.voices{grid-template-columns:1fr}
+.tomorrow{background-image:none;padding:22px}
+.round-top{gap:5px;font-size:12px}
+}
+
+.round-wrap:has(#opening-list) .play{min-height:480px}

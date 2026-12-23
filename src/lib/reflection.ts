@@ -55,11 +55,27 @@ export function listReflections(): Promise<Reflection[]> {
   }));
 }
 
-export function deleteAllReflections(): Promise<void> {
-  return openDatabase().then((database) => new Promise((resolve, reject) => {
-    const transaction = database.transaction(STORE_NAME, "readwrite");
-    transaction.objectStore(STORE_NAME).clear();
-    transaction.oncomplete = () => { database.close(); resolve(); };
-    transaction.onerror = () => { database.close(); reject(transaction.error); };
-  }));
+export async function deleteAllReflections(reviewed: readonly Reflection[]): Promise<boolean> {
+  if (!reviewed.length) return false;
+  const snapshot = new Map(reviewed.map(note => [note.id, JSON.stringify(note)]));
+  const database = await openDatabase();
+  try {
+    return await new Promise<boolean>((resolve, reject) => {
+      // Check and clear under one write lock so another tab cannot slip in an edit.
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.getAll();
+      let matched = false;
+      request.onsuccess = () => {
+        const current: Reflection[] = request.result;
+        matched = current.length === snapshot.size &&
+          current.every(note => snapshot.get(note.id) === JSON.stringify(note));
+        if (matched) store.clear();
+      };
+      transaction.oncomplete = () => resolve(matched);
+      transaction.onabort = () => reject(transaction.error ?? new Error("Could not delete notes."));
+    });
+  } finally {
+    database.close();
+  }
 }

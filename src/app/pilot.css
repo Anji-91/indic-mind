@@ -1,0 +1,64 @@
+.pilot-links,.pilot-row,.feedback-tab{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pilot-links{margin-block:48px 16px;color:var(--pine)}
+.pilot-links button,.pilot-link{font-size:14px;border:none;background:none;color:var(--pine);padding:3px 0;text-decoration:underline;text-underline-offset:4px}
+.feedback-tab{position:fixed;z-index:7;right:15px;bottom:16px;gap:7px;border:1px solid #c2d2ca;background:var(--milk);color:var(--pine);border-radius:28px;padding:11px 16px;box-shadow:0 3px 15px #132d221c;font-size:14px}
+.pilot-dialog{background:var(--milk);color:var(--dark);border:1px solid #c4d0cb;box-shadow:0 8px 35px #132d2226;border-radius:18px;line-height:1.5}
+.consent{background:#e7eee6;color:var(--dark);border-bottom:1px solid #d5dfd2}
+.consent .im-wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:12px}
+.consent p{font-size:14px;line-height:1.5;margin:0}
+.consent .pilot-row{flex-wrap:nowrap;flex-shrink:0;gap:8px}
+.consent strong{font-weight:600}
+.pilot-row .im-btn{height:40px;padding:0 17px;font-size:14px}
+.pilot-dialog{width:min(92vw,490px);padding:30px;max-height:90dvh}
+.pilot-dialog::backdrop{background:#142f2a82}
+.pilot-dialog h2,.owner h2{font:34px/1.15 var(--serif);letter-spacing:-.04em;margin:0 15px 22px 0}
+.pilot-dialog label,.owner-login label{display:block;font-weight:600;font-size:15px}
+.pilot-dialog select,.pilot-dialog textarea,.owner-login input{border-radius:9px;border:1px solid #a8beb5;display:block;width:100%;margin:8px 0 17px;padding:12px;font-size:16px;line-height:1.4;font-family:inherit;font-weight:400;color:var(--dark);background:#fff}
+.pilot-dialog textarea{resize:vertical;margin-bottom:8px;font-size:16px}
+.pilot-dialog small,.vote small{display:block;font-size:14px;line-height:1.5;color:#424e49;margin:10px 0 16px}
+.pilot-x{position:absolute;right:12px;top:12px;font:26px/1 Arial;color:var(--dark);background:none;border:0;padding:6px}
+.vote{margin-top:16px}
+.vote .im-btn{min-height:48px;height:auto;padding:12px 18px}
+.price-note .vote strong{font:600 16px/1.5 "Segoe UI",sans-serif}
+.im-reader .vote p{font:15px/1.4 "Segoe UI",sans-serif}
+.owner{padding-block:58px}
+.owner h1{font-size:clamp(42px,6vw,76px);margin:14px 0 24px}
+.owner h2{margin-top:40px}
+.owner p{max-width:80ch;line-height:1.6}
+.owner-login{max-width:400px}
+.owner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.owner-grid div{border:1px solid var(--rule);background:#e7eee6;padding:20px;border-radius:14px}
+.owner-grid strong{display:block;font:40px var(--serif);margin-top:10px}
+.table-scroll{overflow:auto;max-height:460px}
+.owner table{width:100%;white-space:nowrap;border-spacing:0;font-variant-numeric:tabular-nums}
+.owner td,.owner th{padding:12px;text-align:right;border-bottom:1px solid var(--rule)}
+.owner th:first-child{text-align:left}
+.owner thead th{background:var(--pine);color:white;position:sticky;top:0}
+.owner article{padding:22px 0;border-top:1px solid var(--rule)}
+.owner article p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){
+.owner-grid{grid-template-columns:1fr 1fr;gap:8px}
+.owner-grid div{padding:12px}
+.owner-grid span{font-size:14px}
+.consent .im-wrap{align-items:flex-start;flex-direction:column}
+.consent p{font-size:13px}
+.pilot-row{gap:8px}
+.pilot-row .im-btn{padding-inline:12px}
+.pilot-dialog{padding:22px}
+.feedback-tab{display:none}
+.im-foot{padding-bottom:36px}
+}
+
+.menu-feedback{display:none}
+@media(max-width:1499px){.feedback-tab.course-feedback{display:none}}
+@media(max-width:930px){
+  .im-head nav.expanded .menu-feedback{display:block;text-align:left;background:none;border:none;color:var(--pine);padding:10px 0}
+}
+
+.owner-summary div{background:var(--pine);color:var(--milk);border:none;font-size:14px}
+.owner-summary span{color:#ffdfaa;font-weight:600}
+.owner-summary strong{font-size:clamp(28px,3vw,40px);margin:12px 0 6px;font-variant-numeric:tabular-nums}
+.owner .table-scroll{border-radius:12px;border:1px solid var(--rule);background:#fffefa}
+.owner .table-scroll tbody tr:nth-child(even){background:#f0f4ec}
+.owner thead th{z-index:1}
+@media(max-width:760px){.owner .owner-summary{grid-template-columns:1fr}.owner-summary div{display:grid;align-items:center;grid-template-columns:1fr auto}.owner-summary strong{grid-column:2;grid-row:1/3;margin:0;font-size:22px}.owner td,.owner th{padding:10px;font-size:14px}}

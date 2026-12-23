@@ -1,3 +1,4 @@
+import "../../extras.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import decisions from "@/data/technology-decisions.json";
@@ -25,8 +26,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function PublishedDecision(props: Props) {
   const item = await getDecision(props);
   return <main className="council-page">
-    <nav className="nav shell"><a className="wordmark" href="/"><span>i</span> indic mind</a>
-      <a className="quiet-button" href="/council/">Ask your own question ↗</a></nav>
+
     <div className="shell public-decision">
       <header><p className="eyebrow">Technology decisions · {item.person}</p>
         <h1>{item.question}</h1>

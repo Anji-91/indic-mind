@@ -1,0 +1,70 @@
+.school.im-hero h1{font-size:clamp(44px,5vw,79px);line-height:1.04;letter-spacing:-.048em;margin:21px 0 20px}
+.school.im-hero p{max-width:min(45%,28em);font-size:clamp(17px,1.3vw,20px);line-height:1.57;margin-bottom:28px}
+.school .im-wrap{padding-block:clamp(52px,4.75vw,82px)}
+.school .valley:after{background:linear-gradient(90deg,#fcf6e8fa,#fcf6e8ec 24%,#fcf6e8b8 40%,transparent 61%)}
+.school .im-btn{padding:0 24px;gap:13px;font-size:16px}
+.school .outline{gap:10px}
+.courses{padding-block:clamp(34px,3.2vw,58px) 58px}
+.courses .im-heading{margin-bottom:24px}
+.courses h2{font-size:clamp(32px,3vw,46px)}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,26px)}
+.course-grid a{display:flex;flex-direction:column;border:1px solid var(--rule);overflow:hidden;border-radius:17px;background:#fffef9;transition:transform .2s,border-color .2s,box-shadow .2s}
+.course-grid img{display:block;width:100%;height:auto}
+.course-grid a>div{display:flex;flex-direction:column;flex:1;padding:clamp(18px,1.65vw,28px)}
+.course-grid h3{font-size:clamp(24px,2.06vw,33px);letter-spacing:-.034em}
+.course-grid p{line-height:1.55;color:#485d56;margin:11px 0 21px;font-size:clamp(15px,1.12vw,17px)}
+.course-grid span{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:550;color:var(--pine);margin-top:auto}
+.course-grid .im-label{font-size:11px;letter-spacing:1.5px;margin-bottom:12px}
+.course-grid h3{line-height:1.13;text-wrap:balance}
+.learning-list{margin-bottom:26px;border-bottom:1px solid var(--rule)}
+.learning-list a{display:grid;grid-template-columns:38px 32% 1fr auto;gap:16px;align-items:center;border-top:1px solid var(--rule);padding:22px 0}
+.learning-list a:hover h3{color:var(--gold)}
+.learning-list h3{font-size:clamp(24px,2vw,32px)}
+.learning-list span{color:var(--gold);font:italic 23px var(--serif)}
+.learning-list p{line-height:1.55;color:#485d56;margin:0}
+#learning{padding-top:0}
+.course-grid span svg:last-child{margin-left:auto}
+.course-grid a:hover{border-color:#799e8f;box-shadow:0 8px 20px #173f3812}
+@media(prefers-reduced-motion:no-preference){.course-grid a:hover{transform:translateY(-4px)}}
+@media(min-width:701px) and (max-width:1090px){
+  .school .valley img{object-position:72% center}
+  .school .valley:after{background:linear-gradient(90deg,#fcf6e8fa,#fcf6e8ed 30%,#fcf6e8b8 48%,transparent 70%)}
+  .school .im-wrap{padding-block:44px}
+  .school.im-hero h1{font-size:5.65vw}
+  .school.im-hero p{max-width:50%;font-size:16px}
+  .school .im-btn{padding:0 16px;font-size:14px;gap:8px}
+  .school .im-label{font-size:10px;letter-spacing:1.6px}
+}
+@media(max-width:850px){.course-grid h3{font-size:21px}.course-grid a>div{padding:14px}}
+@media(max-width:700px){
+  .learning-list a{grid-template-columns:28px 1fr auto;gap:8px}
+  .learning-list p{grid-column:2/4;font-size:15px}
+  .learning-list svg{grid-column:3;grid-row:1}
+  .school .im-wrap{padding:38px 0 0}
+  .school .valley:after{background:linear-gradient(#fbf2df 7%,transparent 35%)}
+  .school .valley{margin-top:-3vw}
+  .school .outline{background:#fbf2df}
+  .school.im-hero h1{font-size:min(9.8vw,58px);margin:17px 0}
+  .school.im-hero p{max-width:31em;margin-bottom:22px;font-size:16px}
+  .school .im-label{font-size:10px;letter-spacing:1.5px;gap:9px}
+  .school .im-label span{width:24px}
+  .school .im-btn{padding:0 13px;font-size:clamp(12px,3.5vw,15px);gap:7px}
+  .courses{padding:30px 0 38px}
+  .courses .im-heading{margin-bottom:18px}
+  .course-grid{grid-template-columns:1fr;gap:20px}
+  .course-grid a>div{padding:20px}
+  .course-grid h3{font-size:27px}
+  .course-grid p{margin:8px 0 14px}
+}
+@media(max-width:370px){.school .im-btn{padding:0 10px}.school .im-label{font-size:9px;letter-spacing:1.1px}}
+.discover{display:grid;grid-template-columns:repeat(3,1fr);padding:34px 0;border-bottom:1px solid var(--rule)}
+.discover>a{display:flex;gap:16px;align-items:center;padding:0 7%;border-left:1px solid var(--rule)}
+.discover>a:first-child{border:0;padding-left:0}
+.discover>a:last-child{padding-right:0}
+.discover>a>svg{flex-shrink:0;color:var(--gold)}
+.discover h2{font-size:clamp(21px,1.77vw,28px);letter-spacing:-.032em;color:var(--pine)}
+.discover h2 svg{vertical-align:middle;width:17px}
+.discover a:hover h2{color:var(--gold)}
+.discover p{font-size:15px;line-height:1.45;margin:7px 0 0;color:#485d56}
+@media(max-width:1050px){.discover>a>svg{width:30px}.discover>a{padding:0 4%;gap:10px}}
+@media(max-width:800px){.discover{grid-template-columns:1fr;padding:6px 0}.discover>a{padding:20px 0;gap:18px;border:0;border-top:1px solid var(--rule)}.discover p{margin-top:4px}.discover h2{font-size:24px}}
