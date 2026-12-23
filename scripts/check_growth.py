@@ -57,6 +57,9 @@ def measure(browser):
     page.goto(BASE + "/profile/")
     expect(page.locator(".week-strip [data-played=true]")).to_have_count(1)
     fits(page)
+    assert page.locator(".week-strip span").evaluate_all(
+        "dates=>dates.every(d=>d.clientHeight<=parseFloat(getComputedStyle(d).lineHeight)*2+1 && d.scrollWidth<=d.clientWidth)")
+    snap(page, "week-test")
     button(page, "Share result card ↗").click()
     expect(page.locator(".card-preview img")).to_be_visible()
     button(page, "Close card").click()

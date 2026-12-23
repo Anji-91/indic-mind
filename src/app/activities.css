@@ -13,4 +13,6 @@
 .week-strip div{display:grid;gap:8px;background:#efefe7;border-radius:9px;text-align:center;padding:10px 0;font-size:13px;align-items:end}
 .week-strip div[data-played=true]{background:var(--pine);color:white}
 .week-strip b{font-size:20px}
-@media(max-width:520px){.im .card-preview{padding:22px 16px}.week-strip div{font-size:12px}.week-strip span{max-width:3ch;justify-self:center}}
+.week-strip span{overflow-wrap:normal;white-space:pre-line;line-height:1.35}
+@media(max-width:520px){.im .card-preview{padding:22px 16px}.week-strip div{font-size:12px}}
+@media(max-width:360px){.week-strip div{font-size:11px}.im .week-strip{gap:2px}}

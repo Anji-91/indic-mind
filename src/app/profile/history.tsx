@@ -45,6 +45,7 @@ export function History({items}:{items:{slug:string;title:string;topic:string}[]
   const find=(r:SavedRound)=>items.find(i=>i.slug===r.slug)!;
   const changes=(list:SavedRound[])=>list.filter(r=>r.first!==r.second).length;
   const week=weeklySummary(rounds,day);
+  const practice=week.days.filter(Boolean).length;
   const due=rounds.filter(r=>dueForReview(r,day)).length;
   return <>
     {setting}
@@ -55,10 +56,10 @@ export function History({items}:{items:{slug:string;title:string;topic:string}[]
     </div>
     <section className="sheet week-summary">
       <div className="im-label">Last seven days · IST</div>
-      <h2>{week.days.filter(Boolean).length} {week.days.filter(Boolean).length===1?"day":"days"} of practice</h2>
+      <h2>{practice} {practice===1?"day":"days"} of practice</h2>
       <div className="week-strip">{week.days.map((n,i)=><div key={i} data-played={n>0}>
-        <span>{new Date(Date.UTC(2026,11,17+day-6+i)).toLocaleDateString("en-IN",{timeZone:"UTC",day:"numeric",month:"short"})}</span><b>{n}</b></div>)}</div>
-      <p>{week.played?"You changed your mind in "+week.changed+" of "+week.played+" saved rounds.":"Save a new round to start this week’s summary."}</p>
+        <span>{new Date(Date.UTC(2026,11,17+day-6+i)).toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short"}).replace("Sept","Sep").replace(/\s/,"\n")}</span><b>{n}</b></div>)}</div>
+      <p>{week.played?"You changed your mind in "+week.changed+" of "+week.played+(week.played===1?" saved round.":" saved rounds."):"Save a new round to start this week’s summary."}</p>
       {week.played>0&&<ResultCard played={week.played} changed={week.changed}/>}
       <Follow/>
     </section>
