@@ -1,5 +1,6 @@
 import {createHmac,randomBytes,randomUUID,timingSafeEqual} from "node:crypto";
 import {socialSchema,expireSocial,social,reviewCases} from "./social.ts";
+import {groupSchema,groups} from "./groups.ts";
 import {lessons} from "../data/wisdom.ts";
 import {dailySlug,indiaIndex,turns} from "./dilemma.ts";
 import {indiaDay,type Store} from "./pilot.ts";
@@ -15,6 +16,7 @@ type Query=Store["query"];
 const schema = [
   "CREATE TABLE IF NOT EXISTS im_members(id TEXT PRIMARY KEY, alias TEXT NOT NULL, handle TEXT UNIQUE NOT NULL, key_hash TEXT UNIQUE NOT NULL, suspended INTEGER NOT NULL DEFAULT 0)",
   ...socialSchema,
+  ...groupSchema,
   "CREATE TABLE IF NOT EXISTS im_sessions(token TEXT PRIMARY KEY, member TEXT NOT NULL REFERENCES im_members(id) ON DELETE CASCADE, expires TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS im_sessions_member ON im_sessions(member)",
   `CREATE TABLE IF NOT EXISTS im_entries(id TEXT PRIMARY KEY, day TEXT NOT NULL, created TEXT NOT NULL,
@@ -131,14 +133,16 @@ export function community({store,secret,admin,clock=Date.now,weather=observe}:Se
         await query("DELETE FROM im_entries WHERE day<?",[indiaDay(now,-89)]);
         await query("DELETE FROM im_limits WHERE day<?",[today]);
         await expireSocial(query,now);
+        await query("DELETE FROM im_groups WHERE expires<=?",[stamp]);
         cleaned=today;
       }
       if(kind==="caseReview")return await reviewCases(query,input,today);
       if(owner)return await moderate(query,kind,id,action);
-      const bucket=kind==="join"?"join":kind==="login"?"login":["room","forecast","social.stories","social.open","social.poll"].includes(kind)?"read":"write";
+      const bucket=kind==="join"?"join":kind==="login"?"login":["room","forecast","social.stories","social.open","social.poll","group.read"].includes(kind)?"read":"write";
       const limit={join:12,login:80,read:2000,write:250}[bucket];
       const [rate]=await query("INSERT INTO im_limits(bucket,day,hits) VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=im_limits.hits+1 RETURNING hits",[digest(today+":"+bucket+":"+ip),today]);
       if(Number(rate.hits)>limit)return fail(429,"Daily request limit reached. Try again tomorrow.");
+      if(kind.startsWith("group."))return await groups(query,input,now,digest);
       if(kind==="join"||kind==="login"){
         let key:string|undefined;
         let member:string;

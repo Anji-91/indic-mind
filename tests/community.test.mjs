@@ -16,7 +16,7 @@ async function setup(t) {
   }
   const db=await openStore(url,":memory:");
   t.after(async()=>{
-    if(url)await db.query("TRUNCATE im_members,im_weather,im_limits,im_ballots,im_invites CASCADE");
+    if(url)await db.query("TRUNCATE im_members,im_weather,im_limits,im_ballots,im_invites,im_groups CASCADE");
     await db.close();
   });
   const admin=randomUUID();
@@ -211,4 +211,42 @@ test("sessions expire, old posts are removed and request size is bounded",async 
   advance(60);
   await room();
   assert.equal((await db.query("SELECT * FROM im_entries")).length,0);
+});
+test("group rounds enforce access, five submissions, withdrawal, host controls and expiry",async t=>{
+  const {call,advance,db}=await setup(t);
+  const manager=randomUUID(),key=randomUUID();
+  const create={kind:"group.create",manager,slug:"credit",next:"salary"};
+  assert.equal((await call({...create,next:"credit"})).status,400);
+  const {id}= (await call(create)).data;
+  assert.match(id,/^[\w-]{32}$/);
+  const read={kind:"group.read",id};
+  const submit={kind:"group.submit",id,key,slug:"credit",first:0,second:1};
+  assert.equal((await call({...submit,slug:"salary"})).status,409);
+  assert.equal((await call({...submit,first:3})).status,400);
+  assert.equal((await call({...read,kind:"group.unlock",manager:key})).status,403);
+  assert.equal((await call({...read,kind:"group.close"})).status,403);
+  assert.equal((await call(submit)).status,200);
+  assert.equal((await call(submit)).status,409);
+  for(let i=0;i<3;i++)await call({...submit,key:randomUUID()});
+  assert.equal((await call({...read,manager})).data.rounds[0].stats,null);
+  await call({...submit,key:randomUUID(),second:0});
+  assert.equal((await call(read)).data.rounds[0].stats,null);
+  for(const role of [{key},{manager}]){
+    const {data}=await call({...read,...role});
+    assert.deepEqual(data.rounds[0].stats,{before:[5,0,0],after:[1,4,0],changed:4});
+    assert.ok(!JSON.stringify(data).includes(key));
+  }
+  assert.equal((await call({...submit,kind:"group.withdraw"})).data.rounds[0].total,4);
+  assert.equal((await call({...read,manager})).data.rounds[0].stats,null);
+  const second=(await call(create)).data.id;
+  assert.equal((await call({...read,id:second,manager})).data.rounds[0].total,0);
+  await call({kind:"group.unlock",id,manager});
+  assert.equal((await call({...submit,slug:"salary"})).status,200);
+  await call({kind:"group.close",id,manager});
+  assert.deepEqual(await db.query("SELECT * FROM im_group_votes").then(rows=>Array.from(rows)),[]);
+  assert.equal((await call(read)).status,404);
+  advance(2);
+  assert.equal((await call({...submit,id:second,slug:"salary"})).status,200);
+  advance(5);
+  assert.equal((await call({...read,id:second})).status,404);
 });

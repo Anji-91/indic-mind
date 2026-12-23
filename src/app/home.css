@@ -57,7 +57,7 @@
   .course-grid p{margin:8px 0 14px}
 }
 @media(max-width:370px){.school .im-btn{padding:0 10px}.school .im-label{font-size:9px;letter-spacing:1.1px}}
-.discover{display:grid;grid-template-columns:repeat(3,1fr);padding:34px 0;border-bottom:1px solid var(--rule)}
+.discover{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 0;border-bottom:1px solid var(--rule)}
 .discover>a{display:flex;gap:16px;align-items:center;padding:0 7%;border-left:1px solid var(--rule)}
 .discover>a:first-child{border:0;padding-left:0}
 .discover>a:last-child{padding-right:0}
@@ -66,5 +66,5 @@
 .discover h2 svg{vertical-align:middle;width:17px}
 .discover a:hover h2{color:var(--gold)}
 .discover p{font-size:15px;line-height:1.45;margin:7px 0 0;color:#485d56}
-@media(max-width:1050px){.discover>a>svg{width:30px}.discover>a{padding:0 4%;gap:10px}}
+@media(max-width:1150px){.discover{grid-template-columns:repeat(2,1fr);row-gap:28px}.discover>a:nth-child(3){border-left:0;padding-left:0}.discover>a>svg{width:30px}.discover>a{padding:0 4%;gap:10px}}
 @media(max-width:800px){.discover{grid-template-columns:1fr;padding:6px 0}.discover>a{padding:20px 0;gap:18px;border:0;border-top:1px solid var(--rule)}.discover p{margin-top:4px}.discover h2{font-size:24px}}

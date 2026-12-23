@@ -3,8 +3,14 @@
 import {useEffect,useRef,useState} from "react";
 import type {Lesson} from "@/data/wisdom";
 import {storageKey,dailySlug,indiaIndex,turns,dueForReview,parseSaved,viewToRecall,type SavedRound} from "@/lib/dilemma";
+import {Follow} from "../follow";
 import {countCompletion} from "../pilot";
-import {Compare,Counterpoint} from "./compare";
+import {useLanguage,type LanguageTools} from "../language";
+import {lazy,Suspense} from "react";
+import {autoKey} from "@/lib/round-clock";
+const Compare=lazy(()=>import("./compare").then(m=>({default:m.Compare})));
+const Counterpoint=lazy(()=>import("./compare").then(m=>({default:m.Counterpoint})));
+const ResultCard=lazy(()=>import("../result-card"));
 import {Icon} from "../guide";
 
 
@@ -23,7 +29,6 @@ function useCatalog(needed:boolean){
   return {data,status};
 }
 const options=(slug:string)=>[...turns[slug].choices,"I need another option"];
-import {autoKey} from "@/lib/round-clock";
 
 function Recall({round,finish}:{round:SavedRound;finish:()=>void}){
   const [pick,setPick]=useState<number|null>(null);
@@ -49,10 +54,10 @@ function Recall({round,finish}:{round:SavedRound;finish:()=>void}){
   </section>
 }
 
-function Share({slug}:{slug:string}){
+function Share({slug,lang}:{slug:string;lang:string}){
   const [copied,setCopied]=useState("");
   async function copy(){
-    const link=location.origin+"/dilemma/#"+slug;
+    const link=location.origin+"/dilemma/?src=friend&lang="+lang+"#"+slug;
     try{await navigator.clipboard.writeText(link);setCopied("Link copied. Your choices stay private.")}
     catch{setCopied(link)}
   }
@@ -75,8 +80,10 @@ function Perspectives({data,slug}:{data:Catalog;slug:string}){
   </>
 }
 
-function Round({slug,day,saved,save,lessons}:{lessons:Brief[];slug:string;day:number;saved?:SavedRound;save:(round:SavedRound)=>void}){
-  const item=lessons.find(p=>p.slug===slug)!;
+function Round({slug,day,saved,save,lessons,language}:{language:LanguageTools;lessons:Brief[];slug:string;day:number;saved?:SavedRound;save:(round:SavedRound)=>void}){
+  const {t,translate,lang,htmlLang}=language;
+  const original=lessons.find(p=>p.slug===slug)!;
+  const item=translate(original);
   const [first,choose]=useState<number|null>(null);
   const [second,reconsider]=useState<number|null>(null);
   const [auto,setAuto]=useState(false);
@@ -88,10 +95,9 @@ function Round({slug,day,saved,save,lessons}:{lessons:Brief[];slug:string;day:nu
   },[]);
   const {data,status}=useCatalog(first!==null);
   const anchor=useRef<HTMLHeadingElement>(null);
-  const steps=["First instinct","New information","Compare choices"];
+  const steps=[t("First instinct","पहली प्रतिक्रिया","Pehli soch"),t("New information","नई जानकारी","Nayi baat"),t("Compare choices","तुलना","Compare karein")];
   const step=first===null?0:second===null?1:2;
-  const labels=options(slug);
-  const turn=turns[slug];
+  const labels=item.choices;
   function move(action:()=>void){
     action();
     requestAnimationFrame(()=>{
@@ -99,18 +105,18 @@ function Round({slug,day,saved,save,lessons}:{lessons:Brief[];slug:string;day:nu
       anchor.current?.scrollIntoView({block:"nearest"});
     });
   }
-  return <section className="play">
+  return <section className="play" lang={htmlLang}>
     <div className="round-top"><span className="im-label">{item.topic}</span>
       <span>{step+1} / 3 · {steps[step]}</span></div>
     <div className="round-steps" aria-hidden="true">{steps.map((label,i)=><span key={label} className={step>=i?"filled":""}/>)}</div>
     <h2 ref={anchor} tabIndex={-1}>{item.title}</h2>
     <p>{item.scene}</p>
     {first!==null&&<>
-      <div className="choice-log">First choice <b>{labels[first]}</b></div>
-      <div className="twist"><strong>One more detail</strong><p>{turn.twist}</p></div>
+      <div className="choice-log">{t("First choice","पहली पसंद","Pehli choice")} <b>{labels[first]}</b></div>
+      <div className="twist"><strong>{t("One more detail","एक और बात","Ek aur baat")}</strong><p>{item.twist}</p></div>
     </>}
     {second===null?<div className="round-options">
-      <h3>{first===null?"What would you do?":"What would you do now?"}</h3>
+      <h3>{first===null?t("What would you do?","आप क्या करेंगे?","Aap kya karenge?"):t("What would you do now?","अब आप क्या करेंगे?","Ab kya karenge?")}</h3>
       {labels.map((answer,i)=><button key={step+"-"+i} onClick={()=>move(()=>{
           if(first===null)choose(i);
           else{
@@ -123,12 +129,15 @@ function Round({slug,day,saved,save,lessons}:{lessons:Brief[];slug:string;day:nu
         <span>{["A","B","C"][i]}</span>{answer}<Icon name="arrow"/>
       </button>)}
     </div>:<>
-      <div className="choice-log">Second choice <b>{labels[second]}</b></div>
-      <h3>{first===second?"You held your position.":"You reconsidered."}</h3>
-      <p>{second===2?"What third option could respect both concerns?":first===second?"Which fact would have been enough to change your mind?":"Which assumption did the new detail overturn?"}</p>
-      {data&&<Counterpoint data={data} slug={slug} second={second}/>}
+      <div className="choice-log">{t("Second choice","दूसरी पसंद","Doosri choice")} <b>{labels[second]}</b></div>
+      <h3>{first===second?t("You held your position.","आपका फ़ैसला कायम रहा।","Aapka faisla wahi raha."):t("You reconsidered.","आपने फ़ैसला बदला।","Aapne faisla badla.")}</h3>
+      <p>{lang!=="en"?t("","किस तथ्य से आपका फ़ैसला बदल सकता है?","Kaunsi baat aapka faisla badal sakti hai?"):second===2?"What third option could respect both concerns?":first===second?"Which fact would have been enough to change your mind?":"Which assumption did the new detail overturn?"}</p>
+      <Suspense fallback={<small role="status">Opening results…</small>}>
+      <ResultCard title={item.title} lang={lang} slug={slug} changed={first!==second}/>
+      {data&&(lang==="en"?<Counterpoint data={data} slug={slug} second={second}/>:<details lang="en"><summary>Counterpoint and Indian perspective · English</summary><Counterpoint data={data} slug={slug} second={second}/></details>)}
       {first!==null&&<Compare slug={slug} first={first} second={second} labels={labels}/>}
-      <h3>Keep this round</h3>
+      </Suspense>
+      <h3>{t("Keep this round","इस फ़ैसले को सहेजें","Yeh round save karein")}</h3>
       <label className="auto-round"><input type="checkbox" checked={auto} onChange={e=>{
         try{
           if(e.target.checked)localStorage.setItem(autoKey,"yes");else localStorage.removeItem(autoKey);
@@ -139,13 +148,13 @@ function Round({slug,day,saved,save,lessons}:{lessons:Brief[];slug:string;day:nu
       {autoError&&<p role="alert">Check browser storage to enable saving.</p>}
       <div className="round-actions">
         {first!==null&&(!saved||saved.first!==first||saved.second!==second)&&
-          <button className="im-btn" onClick={()=>save({slug,day,first,second,review:0})}>{saved?"Replace saved round":"Save for review"}</button>}
+          <button className="im-btn" onClick={()=>save({slug,day,first,second,review:0})}>{saved?t("Replace saved round","पुराना बदलें","Purana badlein"):t("Save for review","सहेजें","Save karein")}</button>}
         <a href="/profile/">My patterns →</a>
       </div>
       <small role="status">{saved&&saved.first===first&&saved.second===second?
         "Saved on this browser. "+(saved.review===2?"Both reviews complete.":saved.review===1?"Return for the second review on day seven or later.":"Come back tomorrow for a memory check."):
         "Saving keeps both choices in this browser and schedules two memory checks, after one and seven days."}</small>
-      <div className="round-actions"><Share slug={slug}/><a href="/challenge/">Challenge a friend →</a></div>
+      <div className="round-actions"><Share slug={slug} lang={lang}/><a href="/challenge/">Challenge a friend →</a></div>
       {slug===dailySlug(day)&&<p><a href="/community/" onClick={()=>{
         try{sessionStorage.setItem("indic:discuss",JSON.stringify({slug,day,first,second}))}catch{}
       }}>Take my choices to the discussion →</a> Publish only if you want to.</p>}
@@ -153,14 +162,16 @@ function Round({slug,day,saved,save,lessons}:{lessons:Brief[];slug:string;day:nu
       <p><a href="/workbook/">Practise a difficult conversation for free →</a></p>
     </>}
     <div className="round-bottom">
-      {first!==null&&<button className="pilot-link" onClick={()=>move(()=>{choose(null);reconsider(null)})}>Start over</button>}
-      {second!==null&&<a href={"#"+lessons[(lessons.indexOf(item)+1)%lessons.length].slug}>Another dilemma →</a>}
+      {first!==null&&<button className="pilot-link" onClick={()=>move(()=>{choose(null);reconsider(null)})}>{t("Start over","फिर से खेलें","Phir se khelein")}</button>}
+      {second!==null&&<a href={"#"+lessons[(lessons.indexOf(original)+1)%lessons.length].slug}>{t("Another dilemma","अगली दुविधा","Agla sawaal")} →</a>}
     </div>
   </section>
 }
 
 export function DailyDilemma({lessons}:{lessons:Brief[]}){
-  const find=(slug:string)=>lessons.find(item=>item.slug===slug)!;
+  const language=useLanguage();
+  const {t,translate}=language;
+  const find=(slug:string)=>translate(lessons.find(item=>item.slug===slug)!);
   const [day,setDay]=useState<number|null>(null);
   const [active,setActive]=useState("");
   const [saved,setSaved]=useState<SavedRound[]>([]);
@@ -205,27 +216,30 @@ export function DailyDilemma({lessons}:{lessons:Brief[]}){
   const today=dailySlug(day);
   const pending=saved.filter(r=>dueForReview(r,day)&&r.slug!==review?.slug);
   return <div className="round-wrap">
-    <Heading/>
+    <Heading language={language}/>
+    {language.picker}
     {review&&<Recall key={review.slug+review.review} round={review} finish={()=>{
       write(saved.map(r=>r.slug===review.slug?{...r,review:r.review+1,lastReview:day}:r));
     }}/>}
     {pending.length>0&&<button className="pilot-link" onClick={()=>setReview(pending[0])}>Review another saved round ({pending.length})</button>}
     {error&&<p role="alert">{error}</p>}
     <div ref={start} className="round-picker">
-      <label>Choose a dilemma<select value={active} onChange={e=>{location.hash=e.target.value}}>
-        {lessons.map(p=><option key={p.slug} value={p.slug}>{p.slug===today?"Today · ":""}{p.title}</option>)}
+      <label>{t("Choose a dilemma","दुविधा चुनें","Sawaal chunein")}<select value={active} onChange={e=>{location.hash=e.target.value}}>
+        {lessons.map(p=><option key={p.slug} value={p.slug}>{p.slug===today?t("Today · ","आज · ","Aaj · "):""}{translate(p).title}</option>)}
       </select></label>
-      {active!==today&&<a href={"#"+today}>Today’s round →</a>}
+      {active!==today&&<a href={"#"+today}>{t("Today’s round","आज की दुविधा","Aaj ka sawaal")} →</a>}
     </div>
-    <Round lessons={lessons} key={active} slug={active} day={day} saved={saved.find(r=>r.slug===active)} save={r=>write([...saved.filter(x=>x.slug!==active),r])}/>
-    <aside className="tomorrow"><div className="im-label">Tomorrow’s dilemma</div><h2>{find(dailySlug(day+1)).title}</h2>
+    <Round language={language} lessons={lessons} key={active} slug={active} day={day} saved={saved.find(r=>r.slug===active)} save={r=>write([...saved.filter(x=>x.slug!==active),r])}/>
+    <aside className="tomorrow"><div className="im-label">{t("Tomorrow’s dilemma","कल की दुविधा","Kal ka sawaal")}</div><h2>{find(dailySlug(day+1)).title}</h2>
+      {saved.length>0&&<a href="/profile/">See your seven-day summary →</a>}
+      <Follow/>
       <a href="/daily/">Read today’s Dhammapada verse →</a>
     </aside>
     {saved.length>0&&<details className="round-history">
       <summary>My saved rounds ({saved.length})</summary>
       {[...saved].reverse().map(r=><div key={r.slug}>
         <a href={"#"+r.slug}>{find(r.slug).title}</a>
-        <p>{options(r.slug)[r.first]} → {options(r.slug)[r.second]}</p>
+        <p>{find(r.slug).choices[r.first]} → {find(r.slug).choices[r.second]}</p>
         <small>{r.review===2?"Reviews complete":dueForReview(r,day)?"Ready to review":"Review scheduled"} · {r.review}/2</small>
       </div>)}
       {confirm?<div className="round-actions"><button className="im-btn" onClick={()=>{write([]);setReview(undefined);setConfirm(false)}}>Clear all saved choices</button><button className="pilot-link" onClick={()=>setConfirm(false)}>Cancel</button></div>:
@@ -234,12 +248,13 @@ export function DailyDilemma({lessons}:{lessons:Brief[]}){
   </div>
 }
 
-function Heading(){
+function Heading({language}:{language?:LanguageTools}){
+  const t=language?.t??((en:string)=>en);
   return (
-    <header className="round-head">
-      <div className="im-label">Free · Two minutes · Changes at midnight IST</div>
-      <h1>The Daily Dilemma</h1>
-      <p>Choose once. Learn one new fact. See if you choose differently.</p>
+    <header className="round-head" lang={language?.htmlLang}>
+      <div className="im-label">{t("Free · Two minutes · Changes at midnight IST","मुफ़्त · दो मिनट · रोज़ रात १२ बजे नई दुविधा","Free · Do minute · Har raat 12 baje naya sawaal")}</div>
+      <h1>{t("The Daily Dilemma","आज की दुविधा","Aaj ka sawaal")}</h1>
+      <p>{t("Choose once. Learn one new fact. See if you choose differently.","एक फ़ैसला लें। एक नई बात जानें। क्या आपका फ़ैसला बदलेगा?","Ek faisla lein. Ek nayi baat jaanein. Kya aapka faisla badlega?")}</p>
     </header>
   );
 }

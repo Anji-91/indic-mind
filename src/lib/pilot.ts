@@ -1,3 +1,4 @@
+import {sourceCode,reach} from "./campaign.ts";
 import {createHash,createHmac,timingSafeEqual} from "node:crypto";
 import postgres from "postgres";
 import type {DatabaseSync} from "node:sqlite";
@@ -30,6 +31,8 @@ export async function openStore(url?:string, file?:string):Promise<Store>{
       "CREATE TABLE IF NOT EXISTS im_visits (day TEXT NOT NULL, visitor TEXT NOT NULL, workbook INTEGER NOT NULL, PRIMARY KEY(day,visitor))",
       "CREATE INDEX IF NOT EXISTS im_returning ON im_visits(visitor,day)",
       "CREATE TABLE IF NOT EXISTS im_completions (day TEXT NOT NULL, visitor TEXT NOT NULL, next_day TEXT NOT NULL, PRIMARY KEY(day,visitor))",
+      "CREATE TABLE IF NOT EXISTS im_origin(visitor TEXT PRIMARY KEY,day TEXT NOT NULL,source TEXT NOT NULL,region TEXT NOT NULL)",
+      "CREATE TABLE IF NOT EXISTS im_config(setting TEXT PRIMARY KEY, value TEXT NOT NULL)",
       "CREATE TABLE IF NOT EXISTS im_interest (vote TEXT PRIMARY KEY, day TEXT NOT NULL)",
       "CREATE TABLE IF NOT EXISTS im_feedback (id TEXT PRIMARY KEY, day TEXT NOT NULL, created TEXT NOT NULL, category TEXT NOT NULL, message TEXT NOT NULL)",
       "CREATE TABLE IF NOT EXISTS im_limits (bucket TEXT PRIMARY KEY, day TEXT NOT NULL, hits INTEGER NOT NULL)"
@@ -69,15 +72,24 @@ export function pilot({secret,admin,store,clock=Date.now}:Settings){
       if(!input||typeof input!=="object"||Array.isArray(input))return reply(400);
     }catch{return reply(400)}
     const {kind,id,workbook,category,message}=input;
-    const owner=kind==="report"||kind==="delete";
+    const owner=kind==="report"||kind==="delete"||kind==="configure";
     if(owner&&!timingSafeEqual(digest(req.headers.get("authorization")??""),digest("Bearer "+admin)))return reply(401);
-    if(kind!=="report"&&(typeof id!=="string"||!uuid.test(id)))return reply(400);
+    if(!["report","configure"].includes(String(kind))&&(typeof id!=="string"||!uuid.test(id)))return reply(400);
     switch(kind){
       case "report": if(!keys(input,["kind"]))return reply(400);break;
-      case "complete":
+      case "configure":
+        if(!keys(input,["kind","channel"])||typeof input.channel!=="string"||
+          (input.channel!==""&&!/^https:\/\/whatsapp\.com\/channel\/[a-zA-Z0-9_-]{10,80}$/.test(input.channel)))return reply(400);
+        break;
       case "delete": if(!keys(input,["kind","id"]))return reply(400);break;
       case "interest":return reply(410);
-      case "visit": if(typeof workbook!=="boolean"||!keys(input,["kind","id","workbook"]))return reply(400);break;
+      case "visit":
+      case "complete":
+        if(kind==="visit"&&typeof workbook!=="boolean")return reply(400);
+        if(!keys(input,["kind","id","source","region",...(kind==="visit"?["workbook"]:[])])||
+          (input.source!==undefined&&(typeof input.source!=="string"||!sourceCode.test(input.source)))||
+          (input.region!==undefined&&input.region!=="in"&&input.region!=="unknown"))return reply(400);
+        break;
       case "feedback":
         if(!keys(input,["kind","id","category","message"])||typeof category!=="string"||
           !["Suggestion","Reading correction","Bug","Something I liked"].includes(category)||
@@ -90,7 +102,7 @@ export function pilot({secret,admin,store,clock=Date.now}:Settings){
     try{
       const {query}=await store();
       if(cleaned!==day){
-        for(const table of ["im_visits","im_completions","im_feedback","im_interest","im_limits"]){
+        for(const table of ["im_origin","im_visits","im_completions","im_feedback","im_interest","im_limits"]){
           await query("DELETE FROM "+table+" WHERE day < ?",[table==="im_limits"?day:indiaDay(now,-89)]);
         }
         cleaned=day;
@@ -101,8 +113,13 @@ export function pilot({secret,admin,store,clock=Date.now}:Settings){
         if(Number(rate.hits)>limit)return reply(429);
       }
       switch(kind){
+        case "configure":
+          await query("INSERT INTO im_config(setting,value) VALUES('channel',?) ON CONFLICT(setting) DO UPDATE SET value=excluded.value",[String(input.channel)]);
+          break;
         case "complete":
         case "visit":
+          if(input.source)await query("INSERT INTO im_origin(visitor,day,source,region) VALUES(?,?,?,?) ON CONFLICT(visitor) DO NOTHING",
+            [hash("visitor:"+id),day,String(input.source),String(input.region??"unknown")]);
           await query("INSERT INTO im_visits(day,visitor,workbook) VALUES(?,?,"+(workbook?"1":"0")+") ON CONFLICT(day,visitor) DO UPDATE SET workbook=CASE WHEN excluded.workbook=1 THEN 1 ELSE im_visits.workbook END",[day,hash("visitor:"+id)]);
           if(kind==="complete"){
             await query("INSERT INTO im_completions(day,visitor,next_day) VALUES(?,?,?) ON CONFLICT(day,visitor) DO NOTHING",[day,hash("visitor:"+id),indiaDay(now,1)]);
@@ -152,5 +169,18 @@ async function summarize(query:Query,now:number){
     }
     return row;
   });
-  return {days,feedback,interest90:Number(totals[0].votes),feedback90:Number(totals[0].feedback)};
+  const [origins,config]=await Promise.all([
+    query(`WITH finishes AS (
+      SELECT visitor,day,ROW_NUMBER() OVER(PARTITION BY visitor ORDER BY day) AS position_in_window
+      FROM im_completions WHERE day>=?
+    ), players AS (
+      SELECT visitor,MIN(day) AS first_day,MAX(day) AS last_day,
+        MAX(CASE WHEN position_in_window=2 THEN day END) AS second_day FROM finishes GROUP BY visitor
+    )
+    SELECT o.source,o.region,p.first_day,p.second_day,p.last_day
+      FROM (SELECT DISTINCT visitor FROM im_visits WHERE day>=?) v
+      LEFT JOIN players p ON p.visitor=v.visitor LEFT JOIN im_origin o ON o.visitor=v.visitor`,[start,start]),
+    query("SELECT value FROM im_config WHERE setting='channel'")
+  ]);
+  return {reach:reach(origins,now),channel:config[0]?.value??"",days,feedback,interest90:Number(totals[0].votes),feedback90:Number(totals[0].feedback)};
 }

@@ -18,6 +18,7 @@ export default function Home(){
     </div></section>
     <section className="im-wrap discover" aria-label="More ways to play">
       {[
+        ["groups","Private groups","Choose two dilemmas for your circle.","M6 12h34v21H24l-9 8v-8H6zM14 20h18M14 26h10"],
         ["challenge","How well do you know me?","Predict a friend’s choices in five dilemmas.","M18 31c-1-10 13-10 13-20a9 9 0 0 0-18 0M18 38v1M28 33h14m-7-7 7 7-7 7"],
         ["profile","My patterns","See when you change your mind.","M5 9v29h34M11 29l9-11 8 6L40 8M31 8h9v9"],
         ["stories","What happened next?","Follow real decisions for 30 or 90 days.","M12 6h26v32H12a5 5 0 0 1 0-10h26M7 33V11a5 5 0 0 1 5-5m4 9h13m-13 5h9"]

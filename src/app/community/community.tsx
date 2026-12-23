@@ -38,6 +38,7 @@ export function Community({opening}:{opening:React.ReactNode}){
     <div className="circle-bar">
       <nav aria-label="Community">
         <a href="#room" aria-current={tab==="room"?"page":undefined}>Decision Room</a>
+        <a href="/groups/">Private groups</a>
         <a href="#forecast" aria-current={tab==="forecast"?"page":undefined}>Weekly forecast</a>
       </nav>
       {room&&<button className="im-btn" onClick={join}>{room.alias?"@"+room.alias:"Join or sign in"}</button>}

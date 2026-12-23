@@ -4,7 +4,7 @@ import {readFileSync,statSync} from "node:fs";
 import {gzipSync} from "node:zlib";
 import assert from "node:assert/strict";
 const budgets={index:165000,dilemma:185000,daily:193000,workbook:160000,owner:165000,
-  challenge:185000,profile:185000,stories:180000,
+  groups:185000,challenge:185000,profile:185000,stories:180000,
   "wisdom/credit":165000,"philosophers/buddha":165000,paths:180000,council:215000,
   learn:175000,"learn/decision-theory":175000,community:180000,
   lab:175000,"lab/the-offer":175000,"lab/the-leaderboard":175000,"lab/late-night":175000};

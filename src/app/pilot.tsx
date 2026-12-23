@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import {sourceFor} from "@/lib/campaign";
 import {usePathname} from "next/navigation";
 
 export async function submit(data:object,key?:string){
@@ -15,7 +16,13 @@ const consentKey="im.measure";
 const visitKey="im.visitor";
 const sentKey="im.day";
 function dateIndia(){return new Date(Date.now()+19800000).toISOString().slice(0,10)}
-const consentVersion="visits-and-rounds";
+const consentVersion="visits-and-sources-v2";
+const regionKey="im.includeIndia";
+let landing="";
+function source(){
+  return landing||=sourceFor(location.pathname,location.search,location.hash);
+}
+function context(){return {source:source(),region:localStorage.getItem(regionKey)==="yes"?"in":"unknown"}}
 // Set visibility before the page below is painted. This never opts anyone in.
 const showConsent=`try{
   const prior=localStorage.getItem("${consentKey}");
@@ -26,7 +33,7 @@ export function countCompletion(){
     if(localStorage.getItem(consentKey)!==consentVersion)return;
     const id=localStorage.getItem(visitKey)??crypto.randomUUID();
     localStorage.setItem(visitKey,id);
-    void submit({kind:"complete",id}).catch(()=>{/* Counting is optional. */});
+    void submit({kind:"complete",id,...context()}).catch(()=>{/* Counting is optional. */});
   }catch{/* Storage may be blocked. */}
 }
 function track(workbook:boolean){
@@ -36,7 +43,7 @@ function track(workbook:boolean){
   if(sent===day+"-preview"||(!workbook&&sent===day))return;
   const id=localStorage.getItem(visitKey)??crypto.randomUUID();
   localStorage.setItem(visitKey,id);
-  submit({kind:"visit",id,workbook}).then(result=>{
+  submit({kind:"visit",id,workbook,...context()}).then(result=>{
     if(localStorage.getItem(visitKey)!==id)return;
     const preview=result.day+"-preview";
     if(localStorage.getItem(sentKey)!==preview)localStorage.setItem(sentKey,workbook?preview:result.day);
@@ -47,6 +54,7 @@ export function Pilot({children}:{children:React.ReactNode}){
   const path=usePathname();
   const owner=path.startsWith("/owner");
   const [choice,setChoice]=useState<string|null>(null);
+  const [india,setIndia]=useState(false);
   const [storageError,setStorageError]=useState(false);
   const settings=useRef<HTMLDialogElement>(null);
   const feedback=useRef<HTMLDialogElement>(null);
@@ -60,7 +68,9 @@ export function Pilot({children}:{children:React.ReactNode}){
     if(owner)return;
     function update(){
       try{
+        source();
         const value=localStorage.getItem(consentKey);
+        if(value===consentVersion)setIndia(localStorage.getItem(regionKey)==="yes");
         setChoice(value===consentVersion?"yes":value==="no"?"no":"ask");
         track(path.startsWith("/workbook"));
       }catch{setStorageError(true);setChoice("no")}
@@ -78,6 +88,12 @@ export function Pilot({children}:{children:React.ReactNode}){
   if(owner)return children;
   function decide(value:"yes"|"no"){
     try{
+      if(value==="yes"){
+        if(localStorage.getItem(consentKey)!==consentVersion||india!==(localStorage.getItem(regionKey)==="yes")){
+          localStorage.removeItem(visitKey);localStorage.removeItem(sentKey);
+        }
+        localStorage.setItem(regionKey,india?"yes":"no");
+      }else{localStorage.removeItem(regionKey);setIndia(false)}
       localStorage.setItem(consentKey,value==="yes"?consentVersion:"no");
       if(value==="no"){
         localStorage.removeItem(visitKey);
@@ -101,14 +117,15 @@ export function Pilot({children}:{children:React.ReactNode}){
     <button className="im-btn outline" onClick={()=>decide("no")}>No thanks</button>
     <button className="im-btn" disabled={storageError} onClick={()=>decide("yes")}>Allow counting</button>
   </div>;
+  const region=<label className="region-opt"><input type="checkbox" checked={india} onChange={e=>setIndia(e.target.checked)}/> I’m in India and want to be counted in India totals (optional)</label>;
   function showFeedback(){setSent(false);setResult("");feedback.current?.showModal()}
-  const learning = path==="/" || path.startsWith("/learn") || path.startsWith("/lab") || path.startsWith("/community") || /^\/(dilemma|challenge|profile|stories)\b/.test(path);
+  const learning = path==="/" || path.startsWith("/learn") || path.startsWith("/lab") || path.startsWith("/community") || /^\/(profile|stories)\b/.test(path);
   return <>
     {learning && children}
     {(choice===null||choice==="ask")&&<aside id="visit-prompt" hidden={choice===null} suppressHydrationWarning className="consent" aria-label="Optional visit counting">
       {choice===null&&<script dangerouslySetInnerHTML={{__html:showConsent}}/>}
       <div className="im-wrap">
-        <p><strong>Help us count returning readers?</strong> A random browser ID counts reading days, finished dilemmas and workbook visits. <button className="pilot-link" onClick={()=>settings.current?.showModal()}>Details</button></p>
+        <div><p><strong>Count my visits?</strong> A random ID counts repeat play, workbook visits and campaign sources. No choices. <button className="pilot-link" onClick={()=>settings.current?.showModal()}>Details</button></p>{region}</div>
         {controls}
       </div>
     </aside>}
@@ -124,12 +141,14 @@ export function Pilot({children}:{children:React.ReactNode}){
     <dialog className="pilot-dialog" ref={settings} aria-labelledby="privacy-title">
       <button className="pilot-x" onClick={()=>settings.current?.close()} aria-label="Close privacy settings">×</button>
       <h2 id="privacy-title">Your privacy</h2>
-      <p>Visit counting is optional. If you allow it, we store a random ID on this browser. We keep a coded version on the server with the date in India and whether you finished a Daily Dilemma or opened the workbook. We use these dates to count next-day returns. Visit counting excludes choices and dilemma titles. We don’t send notebook entries, searches or Council questions.</p>
+      <p>Visit counting is optional. If you allow it, we store a random ID on this browser. We keep a coded version on the server with the date in India and whether you finished a dilemma, group round or friend challenge, or opened the workbook. We use these dates to count returns. We also keep the first recognised campaign code and your optional India selection for up to 90 days. No location lookup. Changing that selection starts a new browser ID. Visit counting excludes choices and dilemma titles. We don’t send notebook entries, searches or Council questions.</p>
       <p>Choosing no stops future counting and clears your local visit ID. You can change this in the footer. Earlier counts remain until they expire.</p>
       <p>Feedback sends the category, your message and a submission ID. Feedback and visit records expire after 90 days and are cleared on a subsequent service request. We use short-lived request limits to reduce spam. Our hosting provider may process network logs.</p>
       <p>Saved rounds stay in this browser. Opening poll results sends the dilemma and any saved ballot code. Voting adds your two choices for 90 days. You can withdraw with that browser code. Challenge links share five choices with anyone holding the link for seven days. Clearing browser storage loses your removal keys.</p>
+      <p>Private group links work for anyone with the link for seven days. Submitting shares two choices with a separate random code. Group members who submit and the organiser see only aggregate results after five responses. Closing a group deletes its responses. Link holders can forward links.</p>
       <p>Stories, updates and predictions are linked to your account. Approved text appears publicly without your nickname. Predictions contribute to totals. Stories and predictions expire 90 days after the follow-up date. Expired records are cleared on subsequent requests.</p>
       <p>Community posts and replies are public under your nickname for seven days and removed from the server after 90 days. Account details and forecasts stay until account deletion. Signing in sets a 30-day cookie. Sharing choices in the Decision Room requires a separate publish action.</p>
+      {region}
       <p><b>{storageError?"Browser storage unavailable. Counting is off.":choice==="yes"?"Visit counting is on.":"Visit counting is off."}</b></p>
       {controls}
     </dialog>

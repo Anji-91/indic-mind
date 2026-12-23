@@ -1,6 +1,9 @@
 "use client";
 import {useEffect,useState} from "react";
 import {parseSaved,storageKey,turns,dueForReview,indiaIndex,type SavedRound} from "@/lib/dilemma";
+import {weeklySummary} from "@/lib/summary";
+import ResultCard from "../result-card";
+import {Follow} from "../follow";
 import {autoKey} from "@/lib/round-clock";
 
 export function History({items}:{items:{slug:string;title:string;topic:string}[]}){
@@ -41,6 +44,7 @@ export function History({items}:{items:{slug:string;title:string;topic:string}[]
   }
   const find=(r:SavedRound)=>items.find(i=>i.slug===r.slug)!;
   const changes=(list:SavedRound[])=>list.filter(r=>r.first!==r.second).length;
+  const week=weeklySummary(rounds,day);
   const due=rounds.filter(r=>dueForReview(r,day)).length;
   return <>
     {setting}
@@ -49,6 +53,15 @@ export function History({items}:{items:{slug:string;title:string;topic:string}[]
       <p>You chose a third option {rounds.filter(r=>r.second===2).length} times after the new detail. A change can mean many things. Which fact mattered most?</p>
       <a href="/dilemma/" className="im-btn">{due?due+" due for review":"Play another round"} →</a>
     </div>
+    <section className="sheet week-summary">
+      <div className="im-label">Last seven days · IST</div>
+      <h2>{week.days.filter(Boolean).length} {week.days.filter(Boolean).length===1?"day":"days"} of practice</h2>
+      <div className="week-strip">{week.days.map((n,i)=><div key={i} data-played={n>0}>
+        <span>{new Date(Date.UTC(2026,11,17+day-6+i)).toLocaleDateString("en-IN",{timeZone:"UTC",day:"numeric",month:"short"})}</span><b>{n}</b></div>)}</div>
+      <p>{week.played?"You changed your mind in "+week.changed+" of "+week.played+" saved rounds.":"Save a new round to start this week’s summary."}</p>
+      {week.played>0&&<ResultCard played={week.played} changed={week.changed}/>}
+      <Follow/>
+    </section>
     <section className="sheet"><h2>Changes by topic</h2>
       {Array.from(new Set(items.map(i=>i.topic))).map(topic=>{
         const group=rounds.filter(r=>find(r).topic===topic);

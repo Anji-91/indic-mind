@@ -1,5 +1,8 @@
 "use client";
 import {useState,useEffect,useRef} from "react";
+import {useLanguage} from "../language";
+import {countCompletion} from "../pilot";
+import ResultCard from "../result-card";
 import {turns,indiaIndex} from "@/lib/dilemma";
 import {send,message} from "../community/service";
 
@@ -7,7 +10,7 @@ type Card={slug:string;title:string;scene:string;topic:string};
 type Invite={id:string;expires:string;key:string};
 type Opened={questions:string[];picks?:string};
 const storage="indic:challenges";
-const options=(card:Card)=>[...turns[card.slug].choices,"Another option"];
+
 const score=(own:string,theirs:string)=>Array.from(own).filter((a,i)=>a===theirs[i]).length;
 function Share({text,link}:{text:string;link?:string}){
   const [copy,set]=useState("");
@@ -29,6 +32,8 @@ function activeLinks():Invite[]{
 }
 
 export function Challenge({catalog}:{catalog:Card[]}){
+  const {picker,translate,t,htmlLang,lang}=useLanguage();
+  const options=(card:Card)=>translate(card).choices;
   const [id,setId]=useState(""),[cards,deal]=useState<Card[]>([]);
   const [own,pick]=useState(""),[guesses,guess]=useState(""),[theirs,reveal]=useState("");
   const [busy,wait]=useState(false),[error,warn]=useState(""),[created,save]=useState("");
@@ -58,7 +63,7 @@ export function Challenge({catalog}:{catalog:Card[]}){
 
   const predicting=!!id&&own.length>guesses.length;
   const index=predicting?guesses.length:own.length;
-  const card=cards[index];
+  const card=cards[index]?translate(cards[index]):null;
   function move(){
     requestAnimationFrame(()=>{
       anchor.current?.focus({preventScroll:true});
@@ -99,21 +104,23 @@ export function Challenge({catalog}:{catalog:Card[]}){
 
   return <>
     <p>{id?"Your friend has chosen. Make your own call, then guess theirs. Your choices stay on this device.":"Choose once in each situation. Send a link and see if a friend can predict all five. New questions each day, no sign-in."}</p>
+    {picker}
     <div tabIndex={-1} ref={anchor} className="game">
     {!cards.length&&!error&&<p role="status">Opening the challenge…</p>}
-    {card&&<section className="sheet">
+    {card&&<section className="sheet" lang={htmlLang}>
       <div className="spread"><div className="im-label">{card.topic}</div><b>{index+1} / 5</b></div>
       <div className="segments" aria-hidden="true">{cards.map((c,i)=><i key={c.slug} className={index>=i?"active":""}/>)}</div>
       <h2>{card.title}</h2><p>{card.scene}</p>
-      <strong aria-live="polite">{predicting?"What did your friend choose?":"What would you do?"}</strong>
+      <strong aria-live="polite">{predicting?t("What did your friend choose?","दोस्त ने क्या चुना?","Dost ne kya chuna?"):t("What would you do?","आप क्या करेंगे?","Aap kya karenge?")}</strong>
       <div className="picks">{options(card).map((label,i)=><button key={index+"-"+predicting+"-"+i} onClick={()=>{
         if(predicting)guess(guesses+i);else pick(own+i);
+        if(index===cards.length-1&&(!id||predicting))countCompletion();
         move();
       }}><span>{"ABC"[i]}</span>{label}</button>)}</div>
     </section>}
     {cards.length>0&&!card&&!theirs&&!created&&<section className="sheet">
       <h2>{id?"Ready to compare?":"Your five choices"}</h2>
-      {cards.map((c,i)=><div key={c.slug} className="recap"><b>{c.title}</b><br/>You · {options(c)[Number(own[i])]}{id&&<><br/>Your guess · {options(c)[Number(guesses[i])]}</>}</div>)}
+      {cards.map((c,i)=><div key={c.slug} className="recap"><b>{translate(c).title}</b><br/>You · {options(c)[Number(own[i])]}{id&&<><br/>Your guess · {options(c)[Number(guesses[i])]}</>}</div>)}
       <p>{id?"Send your guesses to reveal their choices. We don’t save guesses or send results to your friend.":"Creating a link stores these five answers for seven days. Anyone with the link can reveal them. You can disable the link from this browser."}</p>
       <button disabled={busy} className="im-btn" onClick={()=>void finish()}>{busy?"One moment…":id?"Reveal answers":"Create a share link"}</button>
     </section>}
@@ -128,9 +135,10 @@ export function Challenge({catalog}:{catalog:Card[]}){
         <p>You agreed on {score(own,theirs)} decisions. {own===theirs?"Did you choose the same things for different reasons?":"Ask what tipped the balance on a decision where you differed."}</p>
         <Share text={"I predicted "+score(guesses,theirs)+"/5 of your choices on Indic Mind. We agreed on "+score(own,theirs)+"/5. Which choice surprised you?"}/>
       </section>
+      <ResultCard predicted={score(guesses,theirs)} agreed={score(own,theirs)}/>
       {cards.map((c,i)=><section className="sheet" key={c.slug}>
         <div className="im-label">{own[i]===theirs[i]?"You agreed":"You differed"} · {guesses[i]===theirs[i]?"Correct guess":"Missed guess"}</div>
-        <h3>{c.title}</h3><p>You · {options(c)[+own[i]]}<br/>Your friend · {options(c)[+theirs[i]]}<br/>Your guess · {options(c)[+guesses[i]]}</p>
+        <h3>{translate(c).title}</h3><p>You · {options(c)[+own[i]]}<br/>Your friend · {options(c)[+theirs[i]]}<br/>Your guess · {options(c)[+guesses[i]]}</p>
         <a href={"/dilemma/#"+c.slug}>Try it with a twist →</a>
       </section>)}
     </>}
@@ -138,9 +146,10 @@ export function Challenge({catalog}:{catalog:Card[]}){
     {links.map(link=><section key={link.id} className="sheet">
       <div className="im-label">{created===link.id?"Link ready":"Your active link"} · Expires {new Date(link.expires).toLocaleDateString("en-IN")}</div>
       <p>Ask your friend to share their score back with you.</p>
-      <Share text="How well do you know me? Guess my five decisions on Indic Mind." link={location.origin+"/challenge/#"+link.id}/>
+      <Share text={t("How well do you know me? Guess my five decisions on Indic Mind.","मेरे पाँच फ़ैसलों का अंदाज़ा लगाएँ।","Mere paanch faisle guess karo!")} link={location.origin+"/challenge/"+(lang==="en"?"":"?lang="+lang)+"#"+link.id}/>
       <button className="pilot-link" disabled={busy} onClick={()=>void revoke(link)}>Disable link</button>
     </section>)}
+    {!id&&!own&&<p><a href="/groups/">Hosting a group? Create a private challenge →</a></p>}
     {(theirs||created)&&<a href={theirs?"/challenge/":"/dilemma/"}>{theirs?"Make your own challenge":"Play the daily dilemma"} →</a>}
     </div>
   </>

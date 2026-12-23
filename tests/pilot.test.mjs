@@ -100,3 +100,37 @@ test("finishers are unique, with exact next-day site and repeat completion count
   await report();
   assert.equal((await db.query("SELECT * FROM im_completions")).length,0);
 });
+import {sourceFor} from "../src/lib/campaign.ts";
+test("attribution uses recognised campaign tags and no private invite IDs",()=>{
+  assert.equal(sourceFor("/groups/","","#secret"),"group");
+  assert.equal(sourceFor("/challenge/","?src=private-name","#abc"),"friend");
+  assert.equal(sourceFor("/","?utm_source=Club05",""),"club05");
+  assert.equal(sourceFor("/","?src=club0019",""),"direct");
+});
+test("growth report counts unique finishers, region, first source, mature returns and expiry",async t=>{
+  const {send,report,advance}=await harness(t);
+  const player={kind:"complete",id:randomUUID(),source:"club01",region:"in"};
+  const late={...player,id:randomUUID(),region:"unknown",source:"card"};
+  assert.equal((await send({...player,source:"personal-name"})).status,400);
+  assert.equal((await send({...player,region:"Delhi"})).status,400);
+  for(const e of [player,player,late])assert.equal((await send(e)).status,200);
+  assert.equal((await report()).reach.all.repeat,0);
+  advance(7);
+  await send({...player,source:"linkedin",region:"unknown"});
+  assert.equal((await report()).reach.all.eligible,0);
+  advance(1);
+  await send(late);
+  const {reach}=await report();
+  assert.deepEqual(reach.all,{visitors:2,players:2,repeat:2,week:2,eligible:2,returned:1});
+  assert.deepEqual(reach.india,{visitors:1,players:1,repeat:1,week:1,eligible:1,returned:1});
+  assert.deepEqual(reach.sources.find(r=>r.source==="club01"),{...reach.india,source:"club01"});
+  advance(30);
+  assert.equal((await report()).reach.all.players,0);
+  const setting={kind:"configure",channel:"https://whatsapp.com/channel/Test123456789"};
+  assert.equal((await send(setting)).status,401);
+  assert.equal((await send({...setting,channel:"https://example.org/channel/1234567890"},true)).status,400);
+  assert.equal((await send(setting,true)).status,200);
+  assert.equal((await report()).channel,setting.channel);
+  await send({...setting,channel:""},true);
+  assert.equal((await report()).channel,"");
+});

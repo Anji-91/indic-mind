@@ -21,9 +21,23 @@ A user chooses a nickname and saves a one-time displayed private access key. Sig
 
 Users can delete their account from the nickname button. This cascades to posts, replies on their threads, flags and forecast records. Public discussions and reports age out on the daily cleanup after 90 days. Sessions expire after 30 days. Forecasts and profiles persist until deletion. Local notebook entries are unaffected. Reports are separate from optional visit counting.
 
+## Private challenges
+
+Open /groups/ to choose two different dilemmas. Only share the invite with the intended group. Anyone with a forwarded link can play. The host browser holds the separate organiser key. The same link opens the second question after 48 hours, or earlier if the organiser chooses. Both rounds expire seven days after creation. Daily cleanup on a subsequent request removes expired rows. Closing the room deletes both rounds immediately.
+
+The host and submitting browsers see distributions once the round has at least five responses. Anyone with the link sees the count. Withdrawing a submission can hide the distribution again. Browser keys discourage accidental duplicates but cannot verify people. Changes in small groups may reveal information by comparison. Avoid sensitive questions. No names, keys or choices go into the campaign report.
+
+## Measuring the launch
+
+Use **Make a campaign link** on /owner/ to create one link per partner or channel, for example `/dilemma/?src=club01&lang=hi`. Language options are `en`, `hi` and `hinglish`. Never put names in codes. The first recorded source sticks until its data expires or the browser starts a fresh ID. The India checkbox is voluntary. Count the India row under **Repeat players** for participating browsers that finished on two different IST dates in the last 30 days. A finish can be two choices in a daily, archived or private group round, or a complete five-question friend challenge. Sharing, voting and saving are optional. Seven-day return uses the first finish in the window and excludes players without seven full follow-up days.
+
+The official channel setting starts blank. Save a verified WhatsApp Channel link to show the follow button, or clear the field to remove it. Allow up to a minute for caching. Sharing cards or invitations does not require a channel. Saved summaries use the latest saved round per dilemma on the current browser.
+
 ## Test boundaries
 
 Run `npm run test:pilot` for the SQLite tests. PostgreSQL tests require a new disposable cluster on loopback port 56786 under role indic_checks. Never supply production credentials. The tests truncate test tables between cases. Run the production checks without creating fictitious public posts.
+
+Run `python scripts/check_growth.py` and `python scripts/check_social.py` only against the isolated localhost test server described in check_social.py. They exercise the owner controls and create test responses.
 
 ## Illustration
 

@@ -3,9 +3,11 @@ import {useEffect,useRef,useState} from "react";
 import {submit} from "../pilot";
 import {CaseModeration} from "./cases";
 import {Moderation} from "./moderation";
+import type {Reach} from "@/lib/campaign";
+import {Growth} from "./growth";
 
 type Day={day:string;finished:number;revisited:number|null;repeated:number|null;readers:number;returning:number;consecutive:number;previews:number;interest:number};
-type Report={days:Day[];feedback:{id:string;created:string;category:string;message:string}[];interest90:number;feedback90:number};
+type Report={reach:Reach;channel:string;days:Day[];feedback:{id:string;created:string;category:string;message:string}[];interest90:number;feedback90:number};
 function rate(count:number|null,total:number){
   if(count===null)return "Pending";
   if(!total)return "—";
@@ -61,7 +63,7 @@ export default function Dashboard(){
         <button disabled={busy} className="pilot-link" onClick={()=>{token.current="";setData(null);setError("");setConfirm("")}}>Lock dashboard</button>
       </div>
       <div className="owner-grid owner-summary">
-        <div><span>Daily Dilemma</span><strong>{today.finished}</strong>finished today</div>
+        <div><span>Players</span><strong>{today.finished}</strong>finished today</div>
         <div><span>Yesterday’s finishers</span><strong>{rate(yesterday.revisited,yesterday.finished)}</strong>back today so far</div>
         <div><span>Free workbook</span><strong>{today.previews}</strong>readers today</div>
       </div>
@@ -69,15 +71,16 @@ export default function Dashboard(){
       <div className="owner-grid">
         {[
           ["Readers today",today.readers],["Returning today",today.returning],["Also here yesterday",today.consecutive],
-          ["Workbook visits today",today.previews],["Dilemmas finished yesterday",yesterday.finished],["Feedback · 90 days",data.feedback90]
+          ["Workbook visits today",today.previews],["Players yesterday",yesterday.finished],["Feedback · 90 days",data.feedback90]
         ].map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}
       </div>
+      <Growth reach={data.reach} channel={data.channel} admin={token.current}/>
       <Moderation admin={token.current}/>
       <CaseModeration admin={token.current}/>
-      <h2>Daily Dilemma · 30 days</h2>
-      <p>One finish per opted-in browser per India date when the second choice reveals both perspectives. Any round counts, including the archive. Each row follows that day’s finishers through the next calendar day.</p>
-      <p>“Back” includes any site visit. “Finished again” requires another completed dilemma. Yesterday’s rates can change until midnight IST. A dash means no recorded finishers. Tracking began with this update.</p>
-      <div className="table-scroll" tabIndex={0} role="region" aria-label="Daily Dilemma next-day returns">
+      <h2>Next-day returns · 30 days</h2>
+      <p>One finish per consenting browser per India date. Finishing means choosing twice in a daily, archive or group dilemma, or completing five friend challenge questions including any guesses. Before this update only daily and archive rounds counted.</p>
+      <p>“Back” includes any site visit. “Finished again” requires another completed round. Yesterday’s rates can change until midnight IST. A dash means no recorded finishers.</p>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Next-day returns">
         <table><thead><tr>{["Finished on · IST","Finishers","Back next day","Finished again next day"].map(label=><th scope="col" key={label}>{label}</th>)}</tr></thead>
         <tbody>{data.days.map((d,i)=><tr key={d.day}><th scope="row">{d.day}{i===1?" · in progress":""}</th><td>{d.finished}</td><td>{rate(d.revisited,d.finished)}</td><td>{rate(d.repeated,d.finished)}</td></tr>)}</tbody>
         </table>

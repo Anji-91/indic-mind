@@ -18,6 +18,7 @@ export function Today(){
   return <a className="im-btn outline" href="/daily/"><Icon name="sun"/>Today’s wisdom</a>
 }
 const more = [
+  ["Private group challenge · Host two rounds","/groups/"],
   ["Friend challenge · Predict five choices","/challenge/"],["My patterns · Saved rounds","/profile/"],["Community stories · What happened next?","/stories/"],
   ["Decision lab · Interactive stories","/lab/"],["Work through my own decision","/lab/#my-decision"],
   ["Community · Decision Room and weekly forecast","/community/"],["Learning paths · Decision science and human behavior","/learn/"],["Philosophy · 100 dilemmas","/paths/"],["Philosopher directory","/philosophers/"],["Daily wisdom","/daily/"],["Difficult conversations · Free workbook","/workbook/"],

@@ -2,11 +2,17 @@
 import {useEffect,useRef,useState} from "react";
 import {scheduledSlug,indiaIndex,readRounds,dueForReview,storageKey} from "@/lib/round-clock";
 import {Icon} from "../guide";
+import {sourceFor} from "@/lib/campaign";
 
 export function DailyInvite({titles}:{titles:Record<string,string>}){
   const [title,setTitle]=useState("Would one new fact change your mind?");
   const [due,setDue]=useState(false);
   const invite=useRef<HTMLAnchorElement>(null);
+  const [campaign,setCampaign]=useState("");
+  useEffect(()=>{
+    const code=sourceFor(location.pathname,location.search,"");
+    if(code!=="direct")setCampaign("?src="+code);
+  },[]);
   useEffect(()=>{
     // Warm one small public document after the home page has loaded.
     // Skip metered or slow connections when the browser exposes that signal.
@@ -46,8 +52,8 @@ export function DailyInvite({titles}:{titles:Record<string,string>}){
   return <>
     <p><strong>{title}</strong><br/>Choose twice, compare with others and see the question through an Indian thinker’s eyes.</p>
     <div className="im-actions">
-      <a ref={invite} className="im-btn" href="/dilemma/">{due?"Review & play":"Play today’s dilemma"} <Icon name="arrow"/></a>
-      <a href="/challenge/" className="im-btn outline">Challenge a friend</a>
+      <a ref={invite} className="im-btn" href={"/dilemma/"+campaign}>{due?"Review & play":"Play today’s dilemma"} <Icon name="arrow"/></a>
+      <a href={"/challenge/"+campaign} className="im-btn outline">Challenge a friend</a>
     </div>
   </>
 }

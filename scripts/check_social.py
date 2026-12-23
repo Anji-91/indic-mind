@@ -39,7 +39,7 @@ def join(page):
     page.goto(BASE + "/stories/")
     button(page, "Join or sign in").click()
     page.get_by_label("Nickname", exact=True).fill("Oak" + uuid4().hex[:9])
-    page.locator("dialog input[type=checkbox]").check()
+    page.locator("dialog[open] input[type=checkbox]").check()
     button(page, "Create free account").click()
     button(page, "I’ve saved my key").click()
     expect(button(page, "Share a decision")).to_be_visible()
@@ -129,8 +129,14 @@ def challenge(browser):
     expect(me.get_by_text("Copied!", exact=True)).to_be_visible()
     url = me.evaluate("navigator.clipboard.readText()")
     assert url.startswith(BASE + "/challenge/#") and len(url.split("#")[1]) == 32
+    counts = []
+    guest.on("request", lambda r: counts.append(r.post_data_json)
+             if r.method == "POST" and r.url == BASE + "/api/pilot/" else None)
     guest.goto(url)
     expect(guest.locator(".picks button")).to_have_count(3)
+    button(guest, "Allow counting").click()
+    button(guest, "हिन्दी").click()
+    expect(guest.locator(".game .sheet")).to_have_attribute("lang", "hi")
     snap(guest, "friend")
     for i in range(5):
         guest.locator(".picks button").nth(0 if i < 3 else 1).click()
@@ -138,6 +144,12 @@ def challenge(browser):
     button(guest, "Reveal answers").click()
     expect(guest.locator(".score")).to_contain_text("5 of 5")
     expect(guest.locator(".score")).to_contain_text("agreed on 3")
+    assert [c["kind"] for c in counts] == ["visit", "complete"]
+    assert all(c["source"] == "friend" and url.split("#")[1] not in str(c) for c in counts)
+    button(guest, "Share result card ↗").click()
+    expect(guest.locator(".card-preview img")).to_be_visible()
+    assert url.split("#")[1] not in guest.locator(".card-preview [target=_blank]").get_attribute("href")
+    button(guest, "Close card").click()
     guest.evaluate("window.scrollTo(0,0)")
     snap(guest, "result")
     me.reload()

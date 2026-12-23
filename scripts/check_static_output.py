@@ -3,7 +3,7 @@ import sys
 import json
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".next/server/app")
-EXPECTED = ("challenge", "profile", "stories", "explore", "library", "council", "arena", "dilemma", "life", "reflect", "workbook", "daily", "paths", "owner", "philosophers")
+EXPECTED = ("groups", "challenge", "profile", "stories", "explore", "library", "council", "arena", "dilemma", "life", "reflect", "workbook", "daily", "paths", "owner", "philosophers")
 
 
 def main() -> int:

@@ -35,3 +35,23 @@ test("review both thinkers on separate days and ignore invalid choices",()=>{
   assert.ok(!dueForReview({...next,lastReview:10},10));
   assert.ok(!dueForReview({...next,review:2},25));
 });
+import hi from "../src/data/hi.json" with {type:"json"};
+import hinglish from "../src/data/hinglish.json" with {type:"json"};
+import {weeklySummary} from "../src/lib/summary.ts";
+test("all three languages cover the same 100 dilemmas",()=>{
+  for(const pack of [hi,hinglish]){
+    assert.deepEqual(Object.keys(pack).sort(),Object.keys(turns).sort());
+    for(const [slug,row] of Object.entries(pack)){
+      assert.equal(row.length,5,slug);
+      assert.notEqual(row[2],row[3]);
+      for(const field of row){
+        assert.ok(field.trim(),slug);
+        assert.equal(/[\u0900-\u097F]/.test(field),pack===hi,slug+" "+field);
+      }
+    }
+  }
+});
+test("weekly card includes today, last six dates and no future rounds",()=>{
+  const rounds=[-7,-6,-1,-1,0,1].map(day=>({day,first:0,second:day===-1?1:0}));
+  assert.deepEqual(weeklySummary(rounds,0),{played:4,changed:2,days:[1,0,0,0,0,2,1]});
+});

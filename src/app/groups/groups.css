@@ -1,0 +1,13 @@
+.groups h1{margin-bottom:24px}
+.groups .host-tools{padding:24px;background:#e7f0e7;border-radius:18px}
+.groups .sheet h2{margin-top:14px}
+.groups .host-panel small{font-weight:400;margin-top:8px}
+.groups .host-panel p{font-size:16px;margin:18px 0 8px}
+.groups .host-panel select{max-width:100%;text-overflow:ellipsis}
+.group-results{border-top:1px solid var(--rule);margin-top:24px;padding-top:20px}
+.group-results button{margin-top:16px}
+.groups .spread{gap:8px}
+.groups .host-tools .spread{margin-bottom:0}
+.groups .languages{margin-bottom:0}
+.groups .im-label{letter-spacing:1.4px}
+.groups .host-tools .im-label{color:var(--pine)}
