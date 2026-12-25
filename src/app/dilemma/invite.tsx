@@ -4,7 +4,7 @@ import {scheduledSlug,indiaIndex,readRounds,dueForReview,storageKey} from "@/lib
 import {Icon} from "../guide";
 import {sourceFor} from "@/lib/campaign";
 
-export function DailyInvite({titles}:{titles:Record<string,string>}){
+export function DailyInvite({titles,children}:{children:React.ReactNode;titles:Record<string,string>}){
   const [title,setTitle]=useState("Would one new fact change your mind?");
   const [due,setDue]=useState(false);
   const invite=useRef<HTMLAnchorElement>(null);
@@ -50,10 +50,20 @@ export function DailyInvite({titles}:{titles:Record<string,string>}){
     return ()=>{window.removeEventListener("pageshow",refresh);clearInterval(timer)};
   },[titles]);
   return <>
-    <p><strong>{title}</strong><br/>Choose twice, compare with others and see the question through an Indian thinker’s eyes.</p>
-    <div className="im-actions">
-      <a ref={invite} className="im-btn" href={"/dilemma/"+campaign}>{due?"Review & play":"Play today’s dilemma"} <Icon name="arrow"/></a>
-      <a href={"/challenge/"+campaign} className="im-btn outline">Challenge a friend</a>
-    </div>
+    <section className="im-hero school">{children}<div className="im-wrap">
+      <div className="im-label"><span/>Decision practice · Free · 2 min</div>
+      <h1>Can you promise<br/><em>Friday?</em></h1>
+      <p>Your team wants a delivery date. The hardest test hasn’t run yet. Make the call, get one new fact and practise what you’d say to the client.</p>
+      <div className="im-actions">
+        <a ref={invite} className="im-btn" href={"/dilemma/"+campaign+"#deadline"}>Try this decision <Icon name="arrow"/></a>
+        <a className="im-btn outline" href={"/groups/"+campaign}>Run a group session</a>
+      </div>
+      <div className="try-language">Also in {["हिन्दी","Hinglish"].map((label,i)=><a key={label} lang={i?"hi-Latn":"hi"} href={"/dilemma/"+(campaign?campaign+"&":"?")+"lang="+(i?"hinglish":"hi")+"#deadline"}>{label}</a>)}</div>
+    </div></section>
+    <a className="im-wrap daily-strip" href={"/dilemma/"+campaign}>
+      <div className="im-label"><Icon name="sun"/>Today’s dilemma</div>
+      <h2>{title}</h2>
+      <span>{due?"Review & play":"Play today’s dilemma"} <Icon name="arrow"/></span>
+    </a>
   </>
 }

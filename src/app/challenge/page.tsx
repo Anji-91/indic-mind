@@ -1,3 +1,4 @@
+import "../social.css";
 import {lessons} from "@/data/wisdom";
 import {Challenge} from "./play";
 export const metadata={title:"How well do you know me? | Indic Mind",description:"Play five short dilemmas with a friend. Predict their answers and compare your instincts."};

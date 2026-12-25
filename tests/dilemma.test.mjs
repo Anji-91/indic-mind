@@ -4,6 +4,29 @@ import {dailySlug,indiaIndex,turns,dueForReview,parseSaved,viewToRecall} from ".
 import {lessons,thinkers} from "../src/data/wisdom.ts";
 import {argumentsFor,lenses} from "../src/data/arguments.ts";
 
+import {packs,practicePack} from "../src/lib/packs.ts";
+import {rehearsals} from "../src/data/rehearsals.ts";
+
+test("each trainer case has one unambiguous pair and a full conversation in three languages",()=>{
+  assert.equal(new Set(packs.map(p=>p.id)).size,5);
+  const slugs=packs.flatMap(p=>p.cases);
+  assert.equal(new Set(slugs).size,10);
+  assert.deepEqual(Object.keys(rehearsals).sort(),slugs.sort());
+  for(const pack of packs){
+    assert.ok(pack.name.length===3&&pack.name.every(Boolean));
+    for(const slug of pack.cases){
+      assert.ok(Object.hasOwn(turns,slug));
+      assert.equal(practicePack(slug),pack);
+      for(const lang of ["en","hi","hinglish"]){
+        const lines=rehearsals[slug][lang];
+        assert.equal(new Set(lines).size,5);
+        assert.ok(lines.every(line=>line.trim().length>8),slug);
+      }
+    }
+  }
+  assert.equal(practicePack("__proto__"),undefined);
+});
+
 test("each dilemma has two different counterarguments and a sourced Indian lens",()=>{
   assert.deepEqual(Object.keys(argumentsFor).sort(),Object.keys(turns).sort());
   for(const [id,a,b] of Object.values(argumentsFor)){

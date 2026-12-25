@@ -1,3 +1,4 @@
+import "../social.css";
 import {lessons} from "@/data/wisdom";
 import {History} from "./history";
 export const metadata={title:"My patterns | Indic Mind",robots:{index:false}};

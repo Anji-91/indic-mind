@@ -1,13 +1,15 @@
-.round-wrap{width:min(92%,820px);margin:auto;padding:44px 0 80px;line-height:1.6;overflow-wrap:anywhere}
-.round-head{padding-bottom:24px}
-.round-head h1{font-size:clamp(42px,7vw,66px);margin:12px 0;color:var(--pine)}
+.round-wrap{width:min(92%,820px);margin:auto;padding:24px 0 80px;line-height:1.6;overflow-wrap:anywhere}
+.round-head h1{font-size:clamp(30px,5vw,48px);margin:8px 0;color:var(--pine)}
 .round-wrap p{margin:10px 0 20px;font-size:18px;color:#39534e}
 .round-wrap a{color:var(--pine);font-weight:600}
 .round-wrap a:hover{text-decoration:underline;text-underline-offset:4px}
 .round-picker,.round-top,.round-actions,.round-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
-.round-picker{scroll-margin:20px;margin-bottom:14px}
-.round-picker label{display:flex;align-items:center;gap:12px;font-size:14px;min-width:0;max-width:100%;flex-wrap:wrap}
-.round-picker select{font:inherit;padding:9px 12px;border:1px solid #9eaca5;border-radius:8px;background:transparent;color:inherit;max-width:100%;min-width:0;text-overflow:ellipsis}
+.round-picker{scroll-margin:12px;margin:14px 0;gap:6px}
+.round-picker .languages{margin:0}
+.round-picker label{position:relative;display:grid;place-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--pine);padding-inline:12px;border:1px solid #9eaca5;border-radius:14px}
+.round-picker label:focus-within{outline:3px solid var(--gold)}
+.round-picker select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;cursor:pointer}
+.example,.back-today,.review-toggle summary{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--pine);cursor:pointer;text-decoration:underline}
 .play,.recall,.round-history{padding:clamp(20px,4vw,42px);background:#fffefa;border:1px solid var(--rule);border-radius:20px;box-shadow:0 10px 35px #152d2208}
 .round-top,.round-wrap small,.choice-log,.source-link{font-size:14px;color:#526760}
 .round-steps{display:flex;gap:5px;margin:14px 0 28px}
@@ -38,16 +40,28 @@
 .round-history>div{border-top:1px solid var(--rule);padding:16px 0;margin-top:14px}
 .round-history p{font-size:16px;margin:4px 0}
 @media(max-width:620px){
-.round-wrap{padding-top:26px}
-.round-head{padding-bottom:4px}
-.round-head .im-label{letter-spacing:1.2px}
-.round-picker label{gap:4px}
-.round-picker select{width:100%}
-.round-wrap p{font-size:16px}
-.round-options button{padding:12px;gap:10px}
+.round-wrap{padding-top:10px}
+.round-head .im-label{display:none}
+.round-picker{margin:8px 0 12px}
+.round-picker .languages button{padding-inline:8px;font-size:13px}
+.round-picker label{font-size:14px;padding-inline:9px}
+.round-steps{margin:10px 0 16px}
+.round-wrap .play{padding:16px}
+.play h2{font-size:26px}
+.round-wrap p{font-size:16px;margin-bottom:12px;line-height:1.5}
+.round-options{gap:9px}
+.round-options h3{font-size:21px;margin-top:4px}
+.twist{padding:14px}
+.choice-log{margin:10px 0;gap:8px;flex-wrap:wrap}
+.round-options button{padding:10px;gap:9px;font-size:16px}
 .voices{grid-template-columns:1fr}
 .tomorrow{background-image:none;padding:22px}
 .round-top{gap:5px;font-size:12px}
 }
 
 .round-wrap:has(#opening-list) .play{min-height:480px}
+@media(max-width:365px){
+.round-picker .languages button{padding-inline:5px}
+.round-picker label{font-size:13px;padding-inline:6px}
+.round-picker .languages{gap:1px}
+}

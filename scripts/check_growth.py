@@ -16,7 +16,7 @@ def measure(browser):
     posts = []
     page.on("request", lambda r: posts.append(r.post_data_json) if r.method == "POST" else None)
     page.goto(BASE + "/?src=club01", wait_until="networkidle")
-    page.locator(".im-hero a[href^='/dilemma/']").click()
+    page.locator(".daily-strip").click()
     expect(page).to_have_url(BASE + "/dilemma/?src=club01")
     expect(page.locator(".languages")).to_be_visible()
     assert not posts

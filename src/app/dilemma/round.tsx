@@ -10,6 +10,8 @@ import {lazy,Suspense} from "react";
 import {autoKey} from "@/lib/round-clock";
 const Compare=lazy(()=>import("./compare").then(m=>({default:m.Compare})));
 const Counterpoint=lazy(()=>import("./compare").then(m=>({default:m.Counterpoint})));
+import {practicePack} from "@/lib/packs";
+const Rehearsal=lazy(()=>import("./rehearsal"));
 const ResultCard=lazy(()=>import("../result-card"));
 import {Icon} from "../guide";
 
@@ -86,6 +88,8 @@ function Round({slug,day,saved,save,lessons,language}:{language:LanguageTools;le
   const item=translate(original);
   const [first,choose]=useState<number|null>(null);
   const [second,reconsider]=useState<number|null>(null);
+  const pack=practicePack(slug);
+  const [preview,show]=useState(false);
   const [auto,setAuto]=useState(false);
   const [autoError,warn]=useState(false);
   useEffect(()=>{
@@ -131,7 +135,12 @@ function Round({slug,day,saved,save,lessons,language}:{language:LanguageTools;le
     </div>:<>
       <div className="choice-log">{t("Second choice","दूसरी पसंद","Doosri choice")} <b>{labels[second]}</b></div>
       <h3>{first===second?t("You held your position.","आपका फ़ैसला कायम रहा।","Aapka faisla wahi raha."):t("You reconsidered.","आपने फ़ैसला बदला।","Aapne faisla badla.")}</h3>
-      <p>{lang!=="en"?t("","किस तथ्य से आपका फ़ैसला बदल सकता है?","Kaunsi baat aapka faisla badal sakti hai?"):second===2?"What third option could respect both concerns?":first===second?"Which fact would have been enough to change your mind?":"Which assumption did the new detail overturn?"}</p>
+      {!pack&&<p>{lang!=="en"?t("","किस तथ्य से आपका फ़ैसला बदल सकता है?","Kaunsi baat aapka faisla badal sakti hai?"):second===2?"What third option could respect both concerns?":first===second?"Which fact would have been enough to change your mind?":"Which assumption did the new detail overturn?"}</p>}
+    </>}
+    {pack&&(preview||second!==null?<Suspense fallback={<small role="status">…</small>}>
+      <Rehearsal pack={pack} slug={slug} second={second} language={language}/>
+    </Suspense>:<button className="pilot-link example" onClick={()=>show(true)}>{t("Show a sample reply","जवाब का उदाहरण देखें","Sample reply dekhein")} ↓</button>)}
+    {second!==null&&<>
       <Suspense fallback={<small role="status">Opening results…</small>}>
       <ResultCard title={item.title} lang={lang} slug={slug} changed={first!==second}/>
       {data&&(lang==="en"?<Counterpoint data={data} slug={slug} second={second}/>:<details lang="en"><summary>Counterpoint and Indian perspective · English</summary><Counterpoint data={data} slug={slug} second={second}/></details>)}
@@ -162,7 +171,7 @@ function Round({slug,day,saved,save,lessons,language}:{language:LanguageTools;le
       <p><a href="/workbook/">Practise a difficult conversation for free →</a></p>
     </>}
     <div className="round-bottom">
-      {first!==null&&<button className="pilot-link" onClick={()=>move(()=>{choose(null);reconsider(null)})}>{t("Start over","फिर से खेलें","Phir se khelein")}</button>}
+      {first!==null&&<button className="pilot-link" onClick={()=>move(()=>{choose(null);reconsider(null);show(false)})}>{t("Start over","फिर से खेलें","Phir se khelein")}</button>}
       {second!==null&&<a href={"#"+lessons[(lessons.indexOf(original)+1)%lessons.length].slug}>{t("Another dilemma","अगली दुविधा","Agla sawaal")} →</a>}
     </div>
   </section>
@@ -216,20 +225,23 @@ export function DailyDilemma({lessons}:{lessons:Brief[]}){
   const today=dailySlug(day);
   const pending=saved.filter(r=>dueForReview(r,day)&&r.slug!==review?.slug);
   return <div className="round-wrap">
-    <Heading language={language}/>
-    {language.picker}
-    {review&&<Recall key={review.slug+review.review} round={review} finish={()=>{
+    <Heading language={language} practice={active!==today}/>
+    {review&&<details className="review-toggle"><summary>Review a saved round</summary><Recall key={review.slug+review.review} round={review} finish={()=>{
       write(saved.map(r=>r.slug===review.slug?{...r,review:r.review+1,lastReview:day}:r));
-    }}/>}
+    }}/></details>}
     {pending.length>0&&<button className="pilot-link" onClick={()=>setReview(pending[0])}>Review another saved round ({pending.length})</button>}
     {error&&<p role="alert">{error}</p>}
     <div ref={start} className="round-picker">
-      <label>{t("Choose a dilemma","दुविधा चुनें","Sawaal chunein")}<select value={active} onChange={e=>{location.hash=e.target.value}}>
-        {lessons.map(p=><option key={p.slug} value={p.slug}>{p.slug===today?t("Today · ","आज · ","Aaj · "):""}{translate(p).title}</option>)}
+      {language.picker}
+      <label>{t("All","सभी","Sab")} {lessons.length} ▾<select aria-label={t("Choose a dilemma","दुविधा चुनें","Sawaal chunein")} value={active} onChange={e=>{location.hash=e.target.value}}>
+        {[true,false].map(featured=><optgroup key={String(featured)} label={featured?t("Practise a reply","जवाब का अभ्यास","Reply practice"):t("More decisions","अन्य फ़ैसले","Aur decisions")}>
+          {lessons.filter(p=>Boolean(practicePack(p.slug))===featured).map(p=>
+            <option key={p.slug} value={p.slug}>{p.slug===today?t("Today · ","आज · ","Aaj · "):""}{translate(p).title}</option>)}
+        </optgroup>)}
       </select></label>
-      {active!==today&&<a href={"#"+today}>{t("Today’s round","आज की दुविधा","Aaj ka sawaal")} →</a>}
     </div>
     <Round language={language} lessons={lessons} key={active} slug={active} day={day} saved={saved.find(r=>r.slug===active)} save={r=>write([...saved.filter(x=>x.slug!==active),r])}/>
+    {active!==today&&<a className="back-today" href={"#"+today}>{t("Today’s round","आज की दुविधा","Aaj ka sawaal")} →</a>}
     <aside className="tomorrow"><div className="im-label">{t("Tomorrow’s dilemma","कल की दुविधा","Kal ka sawaal")}</div><h2>{find(dailySlug(day+1)).title}</h2>
       {saved.length>0&&<a href="/profile/">See your seven-day summary →</a>}
       <Follow/>
@@ -248,13 +260,12 @@ export function DailyDilemma({lessons}:{lessons:Brief[]}){
   </div>
 }
 
-function Heading({language}:{language?:LanguageTools}){
+function Heading({language,practice}:{language?:LanguageTools;practice?:boolean}){
   const t=language?.t??((en:string)=>en);
   return (
     <header className="round-head" lang={language?.htmlLang}>
-      <div className="im-label">{t("Free · Two minutes · Changes at midnight IST","मुफ़्त · दो मिनट · रोज़ रात १२ बजे नई दुविधा","Free · Do minute · Har raat 12 baje naya sawaal")}</div>
-      <h1>{t("The Daily Dilemma","आज की दुविधा","Aaj ka sawaal")}</h1>
-      <p>{t("Choose once. Learn one new fact. See if you choose differently.","एक फ़ैसला लें। एक नई बात जानें। क्या आपका फ़ैसला बदलेगा?","Ek faisla lein. Ek nayi baat jaanein. Kya aapka faisla badlega?")}</p>
+      <div className="im-label">{practice?t("Free · Two minutes","मुफ़्त · दो मिनट","Free · Do minute"):t("Free · Two minutes · Changes at midnight IST","मुफ़्त · दो मिनट · रोज़ रात १२ बजे नई दुविधा","Free · Do minute · Har raat 12 baje naya sawaal")}</div>
+      <h1>{practice?t("Decision practice","फ़ैसले का अभ्यास","Decision practice"):t("The Daily Dilemma","आज की दुविधा","Aaj ka sawaal")}</h1>
     </header>
   );
 }
@@ -276,7 +287,7 @@ function Opening({lessons}:{lessons:Brief[]}){
   return <div className="round-wrap">
     <Heading/>
     <div className="round-picker">
-      <label>Choose a dilemma<select id="opening-list" disabled>
+      <label>All {lessons.length} ▾<select id="opening-list" disabled>
         {lessons.map(p=><option key={p.slug} value={p.slug} data-topic={p.topic} data-scene={p.scene}>{p.title}</option>)}
       </select></label>
     </div>

@@ -1,0 +1,10 @@
+.rehearse{padding:clamp(16px,3vw,28px);background:#e8f1e9;border-radius:16px;margin-block:20px}
+.im .rehearse label{display:block;color:var(--pine);font-weight:600;margin:14px 0 8px}
+.im .rehearse textarea{width:100%;display:block;resize:vertical;border:1px solid #8da89d;border-radius:10px;padding:12px;margin-top:7px;color:var(--dark);background:#fffef9;font:400 17px/1.5 "Segoe UI","Nirmala UI",sans-serif;min-height:110px;field-sizing:content}
+.rehearse textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rehearse a{display:block;width:fit-content;font-size:15px;padding:9px 0}
+.practice-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}
+.practice-buttons button{min-height:44px}
+.practice-buttons .im-btn{height:auto;padding:10px 16px}
+.practice-buttons button:disabled{opacity:.5}
+.rehearse small{display:block;line-height:1.45}

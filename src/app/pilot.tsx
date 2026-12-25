@@ -117,7 +117,7 @@ export function Pilot({children}:{children:React.ReactNode}){
     <button className="im-btn outline" onClick={()=>decide("no")}>No thanks</button>
     <button className="im-btn" disabled={storageError} onClick={()=>decide("yes")}>Allow counting</button>
   </div>;
-  const region=<label className="region-opt"><input type="checkbox" checked={india} onChange={e=>setIndia(e.target.checked)}/> I’m in India and want to be counted in India totals (optional)</label>;
+  const region=<label className="region-opt"><input type="checkbox" checked={india} onChange={e=>setIndia(e.target.checked)}/> I’m in India · Include me in India totals (optional)</label>;
   function showFeedback(){setSent(false);setResult("");feedback.current?.showModal()}
   const learning = path==="/" || path.startsWith("/learn") || path.startsWith("/lab") || path.startsWith("/community") || /^\/(profile|stories)\b/.test(path);
   return <>

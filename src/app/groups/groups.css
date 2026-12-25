@@ -11,3 +11,46 @@
 .groups .languages{margin-bottom:0}
 .groups .im-label{letter-spacing:1.4px}
 .groups .host-tools .im-label{color:var(--pine)}
+.im.groups{width:min(92%,880px);padding-top:clamp(16px,3vw,42px)}
+.groups h1{font-size:clamp(32px,5vw,56px);margin:8px 0 14px}
+.groups .languages{margin-block:10px}
+.groups .intro{margin:12px 0 18px}
+.templates,.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.templates button{display:flex;align-items:center;gap:12px;border:1px solid #a9bfb1;border-radius:12px;background:#fffef9;text-align:left;padding:14px;color:var(--pine);font:600 16px/1.4 "Segoe UI",sans-serif;min-height:52px}
+.templates span{font:italic 20px var(--serif);color:var(--gold)}
+.templates button:hover{background:#ecf2e9}
+.templates button[aria-pressed=true]{background:var(--pine);color:white}
+.templates button[aria-pressed=true] span{color:#ffda9d}
+.preview{grid-template-columns:1fr 1fr;gap:24px}
+.preview>div+div{border-left:1px solid var(--rule);padding-left:24px}
+.groups .preview h3{margin:12px 0 0}
+.groups .preview p{margin:8px 0 0}
+.groups .guide-toggle{margin:20px 0;border-block:1px solid var(--rule)}
+.groups summary{padding:15px 0;cursor:pointer;color:var(--pine);font-weight:600}
+.groups summary:focus-visible{outline:3px solid var(--gold)}
+.session-guide{padding:12px 0 22px}
+.session-guide h3{font-size:23px;margin-top:22px}
+.groups .session-guide p{margin:7px 0}
+.session-guide button{margin-top:16px}
+.groups .expiry{margin-bottom:12px}
+.groups .host-tools button.pilot-link{min-height:42px}
+@media(max-width:660px){
+.templates{grid-template-columns:repeat(2,1fr);gap:7px}
+.templates button{gap:7px;padding:10px;font-size:14px}
+.templates span{font-size:16px}
+.preview{grid-template-columns:1fr;gap:16px}
+.preview>div+div{border:0;border-top:1px solid var(--rule);padding:16px 0 0}
+.groups .sheet{padding:16px;margin:14px 0}
+.groups .sheet h2{margin-top:8px;font-size:26px}
+.groups .spread{margin-block:8px}
+.groups .spread .languages{margin:0}
+.groups .picks button{font-size:16px;padding:10px}
+.groups .spread .languages button{font-size:13px;padding-inline:7px}
+}
+@media print{
+body:has(.session-guide) :is(body,main,.host-panel,.guide-toggle)>:not(main,.host-panel,.guide-toggle,.session-guide),body:has(.session-guide)>:not(main),.session-guide button{display:none!important}
+body:has(.session-guide),.im.groups:has(.session-guide),.groups:has(.session-guide) :is(.host-panel,.guide-toggle,.session-guide){background:white;color:black;border:0;margin:0;padding:0;box-shadow:none;width:100%}
+.groups .session-guide p{font-size:10.5pt;line-height:1.36;color:black;margin:4pt 0}
+.groups .session-guide h2{font-size:17pt}
+.groups .session-guide h3{font-size:13pt;margin-top:10pt;break-after:avoid}
+}

@@ -291,7 +291,7 @@
   {
     "slug": "deadline",
     "title": "Do I promise a deadline I might miss?",
-    "scene": "Your team wants a confident date before testing the hardest part.",
+    "scene": "Your team wants you to promise the client delivery by Friday. The hardest test hasn’t run yet.",
     "views": [
       {
         "thinker": "hume",

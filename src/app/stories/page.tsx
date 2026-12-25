@@ -1,3 +1,4 @@
+import "../social.css";
 import {Stories} from "./stories";
 import "../community/community.css";
 export const metadata={title:"What happened next? | Indic Mind",description:"Follow decisions shared by the community and compare your prediction with the author’s update after 30 or 90 days."};

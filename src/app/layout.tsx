@@ -3,12 +3,11 @@ import { Header } from "./guide";
 import "./globals.css";
 import "./indic.css";
 import "./pilot.css";
-import "./social.css";
 import {Pilot} from "./pilot";
 
 export const metadata: Metadata = {
-  title: "Indic Mind | Discover how you think",
-  description: "Try a new dilemma every day. Compare your choices, challenge friends and explore Indian philosophy."
+  title: "Indic Mind | Practise everyday decisions",
+  description: "Practise difficult conversations in English, Hindi or Hinglish. Play a daily dilemma, explore Indian philosophy or host a private group challenge."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
